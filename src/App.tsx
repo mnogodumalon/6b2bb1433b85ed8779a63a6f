@@ -25,6 +25,9 @@ const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 const FlowsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FlowsPage })));
 // <custom:imports>
+const IntentGeraetAusleihenPage = lazy(() => import('@/pages/intents/GeraetAusleihenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentGeraetZuruecknehmenPage = lazy(() => import('@/pages/intents/GeraetZuruecknehmenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -134,6 +137,8 @@ export default function App() {
                 <Route path="ablaeufe/:slug" element={<FlowsPage />} />
                 <Route path="ablaeufe/:slug/:tab" element={<FlowsPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/geraet-ausleihen" element={<Suspense fallback={<DashboardSkeleton />}><IntentGeraetAusleihenPage /></Suspense>} />
+                <Route path="intents/geraet-zuruecknehmen" element={<Suspense fallback={<DashboardSkeleton />}><IntentGeraetZuruecknehmenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
