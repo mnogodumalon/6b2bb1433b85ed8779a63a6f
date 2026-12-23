@@ -41,7 +41,7 @@
  *                     size?: 'sm'|'md'|'lg'|'xl'    (default 'md')
  *                     media? footer?(ReactNode OR { label, onClick })
  *                     counter? onPrev? onNext? ariaLabel?
- *                     closeOnBackdropClick?(default true) onBeforeClose?
+ *                     closeOnBackdropClick?(default false) onBeforeClose?
  *                     editLabel? closeLabel? backLabel? prevLabel? nextLabel?
  *                     className? children>
  *  <RecordOverlayHost overlay={stack}                 — THE one shell per page:
@@ -169,7 +169,7 @@ export function RecordView({ onBack, onEdit, editLabel = L().edit, backLabel = L
         </Button>
       ) : <span />}
       {onEdit && (
-        <Button size="sm" onClick={onEdit} className="rounded-full">
+        <Button size="sm" onClick={onEdit}>
           <IconPencil className="h-3.5 w-3.5 mr-1.5" />
           {editLabel}
         </Button>
@@ -207,7 +207,7 @@ export function RecordView({ onBack, onEdit, editLabel = L().edit, backLabel = L
 export function RecordViewSkeleton() {
   return (
     <div className="flex flex-col gap-6 animate-pulse" aria-busy="true">
-      <div className="rounded-[27px] bg-card shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-4">
+      <div className="rounded-2xl bg-card shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-4">
         <div className="h-8 w-2/3 max-w-md rounded-lg bg-muted" />
         <div className="h-4 w-1/3 max-w-xs rounded-lg bg-muted" />
         <div className="flex gap-2 pt-2">
@@ -215,7 +215,7 @@ export function RecordViewSkeleton() {
           <div className="h-6 w-24 rounded-full bg-muted" />
         </div>
       </div>
-      <div className="rounded-[27px] bg-card shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-5">
+      <div className="rounded-2xl bg-card shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-5">
         <div className="h-3 w-20 rounded-md bg-muted" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
           {[0, 1, 2, 3].map(i => (
@@ -241,7 +241,7 @@ type RecordViewEmptyProps = {
 export function RecordViewEmpty({ icon: Icon = IconFileOff, title = L().notFound, description, action, className }: RecordViewEmptyProps) {
   return (
     <div className={`flex flex-col items-center justify-center py-24 gap-4 text-center${className ? ` ${className}` : ''}`}>
-      <div className="h-12 w-12 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground">
+      <div className="h-12 w-12 rounded-md bg-muted flex items-center justify-center text-muted-foreground">
         <Icon size={22} stroke={1.75} />
       </div>
       <div className="flex flex-col gap-1 max-w-md">
@@ -265,7 +265,7 @@ export function RecordViewError({ error, title = L().loadError, onRetry, retryLa
   const message = typeof error === 'string' ? error : error.message;
   return (
     <div className={`flex flex-col items-center justify-center py-24 gap-4 text-center${className ? ` ${className}` : ''}`}>
-      <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive">
+      <div className="h-12 w-12 rounded-md bg-destructive/10 flex items-center justify-center text-destructive">
         <IconAlertCircle size={22} />
       </div>
       <div className="flex flex-col gap-1 max-w-md">
@@ -295,7 +295,7 @@ type RecordHeaderProps = {
 export function RecordHeader({ title, subtitle, media, badges, meta, actions, className }: RecordHeaderProps) {
   const hasMedia = !!media;
   return (
-    <div className={`rounded-[27px] bg-card shadow-lg overflow-hidden ${hasMedia ? 'grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : ''}${className ? ` ${className}` : ''}`}>
+    <div className={`rounded-2xl bg-card shadow-lg overflow-hidden ${hasMedia ? 'grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : ''}${className ? ` ${className}` : ''}`}>
       {hasMedia && (
         <div className="bg-muted/40 min-h-[200px] md:min-h-[280px] flex items-center justify-center overflow-hidden">
           {media}
@@ -332,7 +332,7 @@ type RecordSectionProps = {
 export function RecordSection({ title, icon: Icon, cols = 1, className, children }: RecordSectionProps) {
   const gridCols = cols === 3 ? 'md:grid-cols-3' : cols === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1';
   return (
-    <section className={`rounded-[27px] bg-card shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-5${className ? ` ${className}` : ''}`}>
+    <section className={`rounded-2xl bg-card shadow-lg overflow-hidden p-6 md:p-8 flex flex-col gap-5${className ? ` ${className}` : ''}`}>
       {title && (
         <div className="flex items-center gap-2">
           {Icon && <Icon size={18} stroke={1.75} className="text-muted-foreground" />}
@@ -462,7 +462,7 @@ export function RecordKeyFacts({ items, className }: RecordKeyFactsProps) {
       {items.map((f, i) => {
         const Icon = f.icon;
         return (
-          <div key={i} className="flex-1 min-w-[8rem] rounded-2xl bg-secondary px-4 py-3 flex flex-col gap-0.5">
+          <div key={i} className="flex-1 min-w-[8rem] rounded-md bg-secondary px-4 py-3 flex flex-col gap-0.5">
             <span className="text-xs font-medium uppercase tracking-wider text-secondary-foreground/70 flex items-center gap-1">
               {Icon && <Icon size={13} stroke={1.75} />}
               {f.label}
@@ -503,12 +503,12 @@ export function RecordRelation({ label, name, meta, icon: Icon, href, onClick, c
     </div>
   );
   if (href) {
-    return <a href={href} className={`block rounded-2xl border border-border bg-card p-4 hover:bg-muted/50 transition-colors${extra}`}>{Inner}</a>;
+    return <a href={href} className={`block rounded-md border border-border bg-card p-4 hover:bg-muted transition-colors${extra}`}>{Inner}</a>;
   }
   if (onClick) {
-    return <button type="button" onClick={onClick} className={`block w-full text-left rounded-2xl border border-border bg-card p-4 hover:bg-muted/50 transition-colors${extra}`}>{Inner}</button>;
+    return <button type="button" onClick={onClick} className={`block w-full text-left rounded-md border border-border bg-card p-4 hover:bg-muted transition-colors${extra}`}>{Inner}</button>;
   }
-  return <div className={`rounded-2xl border border-border bg-card p-4 ${isClickable ? 'cursor-pointer' : ''}${extra}`}>{Inner}</div>;
+  return <div className={`rounded-md border border-border bg-card p-4 ${isClickable ? 'cursor-pointer' : ''}${extra}`}>{Inner}</div>;
 }
 
 export type RecordTimelineItem = {
@@ -689,7 +689,7 @@ const RECORD_OVERLAY_CENTER_MEDIA_CONTENT: Record<NonNullable<RecordOverlayProps
  * `footer` slot — never by editing this file. `footer` pins a bar to the
  * bottom (outside the scroll area) and accepts a ReactNode OR the family
  * action object `{ label, onClick }`. For unsaved-changes flows, set
- * `closeOnBackdropClick={false}` and/or `onBeforeClose={() => confirm(…)}`.
+ * `onBeforeClose={() => confirm(…)}` (the scrim is inert by default).
  * For a gallery, add `onPrev`/`onNext` (+ `counter`) for edge-arrow paging —
  * NEVER hand-roll a `fixed inset-0` lightbox; this shell IS the lightbox.
  *
@@ -712,7 +712,8 @@ const RECORD_OVERLAY_CENTER_MEDIA_CONTENT: Record<NonNullable<RecordOverlayProps
  *     <RecordTimeline items={...} />
  *   </RecordOverlay>
  *
- * Escape closes; backdrop-click closes unless `closeOnBackdropClick={false}`.
+ * Escape and the close button close; a click on the scrim does not (Klar DS: an overlay with a close
+ * button keeps the scrim inert) unless `closeOnBackdropClick` is set.
  * `onBeforeClose` can veto any close. Body scroll locked while open.
  */
 export function RecordOverlay({
@@ -728,7 +729,7 @@ export function RecordOverlay({
   size = 'md',
   media,
   footer,
-  closeOnBackdropClick = true,
+  closeOnBackdropClick = false,
   onBeforeClose,
   onPrev,
   onNext,
@@ -800,32 +801,32 @@ export function RecordOverlay({
     </>
   ) : null;
   const header = (
-    <header className="shrink-0 flex items-center justify-between gap-3 px-6 py-3 border-b border-border bg-card">
+    <header className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-border-subtle">
       <div className="flex items-center gap-1">
         {onBack && (
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex h-9 w-9 max-sm:h-11 max-sm:w-11 items-center justify-center rounded-lg max-sm:rounded-full text-muted-foreground hover:bg-accent hover:text-foreground transition-colors max-sm:border max-sm:border-border max-sm:bg-card max-sm:shadow-sm"
+            className="klar-icon-button-transparent max-sm:h-11 max-sm:w-11"
             aria-label={backLabel}
           >
-            <IconArrowLeft size={18} />
+            <IconArrowLeft size={24} />
           </button>
         )}
         <button
           type="button"
           onClick={requestClose}
-          className="inline-flex h-9 w-9 max-sm:h-11 max-sm:w-11 items-center justify-center rounded-lg max-sm:rounded-full text-muted-foreground hover:bg-accent hover:text-foreground transition-colors max-sm:border max-sm:border-border max-sm:bg-card max-sm:shadow-sm"
+          className="klar-icon-button-transparent max-sm:h-11 max-sm:w-11"
           aria-label={closeLabel}
         >
-          <IconX size={18} />
+          <IconX size={24} />
         </button>
       </div>
       {counter != null
         ? <div className="flex-1 text-center text-sm text-muted-foreground tabular-nums">{counter}</div>
         : <div className="flex-1" />}
       {onEdit && (
-        <Button size="sm" onClick={onEdit} className="rounded-full">
+        <Button size="sm" onClick={onEdit}>
           <IconPencil className="h-3.5 w-3.5 mr-1.5" />
           {editLabel}
         </Button>
@@ -842,7 +843,7 @@ export function RecordOverlay({
       : 'w-full';
     return createPortal(
       <div
-        className="fixed inset-0 z-[var(--z-overlay)] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
+        className="fixed inset-0 z-[var(--z-overlay)] bg-scrim flex items-center justify-center p-4 animate-in fade-in duration-150"
         onClick={closeOnBackdropClick ? requestClose : undefined}
       >
         <div
@@ -850,7 +851,7 @@ export function RecordOverlay({
           aria-modal="true"
           aria-label={ariaLabel}
           onClick={e => e.stopPropagation()}
-          className={`relative bg-background rounded-3xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 duration-200 ${containerSize} ${hasMedia ? 'lg:flex-row' : ''}${className ? ` ${className}` : ''}`}
+          className={`relative bg-card text-card-foreground border border-border-subtle rounded-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-lg animate-in zoom-in-95 duration-200 ${containerSize} ${hasMedia ? 'lg:flex-row' : ''}${className ? ` ${className}` : ''}`}
         >
           {arrows}
           {hasMedia && (
@@ -860,12 +861,12 @@ export function RecordOverlay({
           )}
           <div className={`flex flex-col min-h-0 overflow-hidden ${contentColumn}`}>
             {header}
-            <div ref={bodyRef} className="flex-1 overflow-y-auto p-6">
+            <div ref={bodyRef} className="flex-1 overflow-y-auto p-4">
               <div className="flex flex-col gap-6">
                 {children}
               </div>
             </div>
-            {footerNode && <div className="shrink-0 border-t border-border bg-card px-6 py-4">{footerNode}</div>}
+            {footerNode && <div className="shrink-0 border-t border-border-subtle p-4">{footerNode}</div>}
           </div>
         </div>
       </div>,
@@ -877,14 +878,14 @@ export function RecordOverlay({
   return createPortal(
     <>
       <div
-        className="fixed inset-0 z-[var(--z-overlay)] bg-black/40 backdrop-blur-sm animate-in fade-in duration-150"
+        className="fixed inset-0 z-[var(--z-overlay)] bg-scrim animate-in fade-in duration-150"
         onClick={closeOnBackdropClick ? requestClose : undefined}
       />
       <aside
         role="dialog"
         aria-label={ariaLabel}
         aria-modal="true"
-        className={`fixed top-0 right-0 z-[var(--z-overlay)] h-full w-full ${RECORD_OVERLAY_SIDE_SIZE[size]} bg-background border-l border-border shadow-2xl flex flex-col animate-in slide-in-from-right duration-200${className ? ` ${className}` : ''}`}
+        className={`fixed top-0 right-0 z-[var(--z-overlay)] h-full w-full ${RECORD_OVERLAY_SIDE_SIZE[size]} bg-card text-card-foreground border-l border-border-subtle shadow-lg flex flex-col animate-in slide-in-from-right duration-200${className ? ` ${className}` : ''}`}
       >
         {arrows}
         {header}
@@ -893,12 +894,12 @@ export function RecordOverlay({
             {media}
           </div>
         )}
-        <div ref={bodyRef} className="flex-1 overflow-y-auto p-6 md:p-8">
+        <div ref={bodyRef} className="flex-1 overflow-y-auto p-4">
           <div className="flex flex-col gap-6">
             {children}
           </div>
         </div>
-        {footerNode && <div className="shrink-0 border-t border-border bg-card px-6 md:px-8 py-4">{footerNode}</div>}
+        {footerNode && <div className="shrink-0 border-t border-border-subtle p-4">{footerNode}</div>}
       </aside>
     </>,
     document.body,

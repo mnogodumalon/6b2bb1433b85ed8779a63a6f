@@ -463,24 +463,24 @@ export function CalendarToolbar({ calendar, locale, views = ['month', 'week', 'd
     return (
       <div className={`space-y-2${className ? ` ${className}` : ''}`}>
         <div className="flex items-center justify-between gap-2">
-          <div className="flex h-8 shrink-0 items-stretch divide-x divide-input overflow-hidden rounded-full border border-input bg-card shadow-sm">
-            <button type="button" onClick={calendar.prev} aria-label={ct.prev} className="flex w-9 items-center justify-center text-foreground active:bg-muted">
+          <div className="flex h-11 shrink-0 items-stretch divide-x divide-input overflow-hidden rounded-full border border-input bg-card shadow-sm">
+            <button type="button" onClick={calendar.prev} aria-label={ct.prev} className="flex w-11 items-center justify-center text-foreground active:bg-muted">
               <IconChevronLeft className="h-4 w-4" />
             </button>
-            <button type="button" onClick={calendar.today} className="px-3 text-[13px] font-medium text-foreground active:bg-muted">{ct.today}</button>
-            <button type="button" onClick={calendar.next} aria-label={ct.next} className="flex w-9 items-center justify-center text-foreground active:bg-muted">
+            <button type="button" onClick={calendar.today} className="px-3 text-sm font-medium text-foreground active:bg-muted">{ct.today}</button>
+            <button type="button" onClick={calendar.next} aria-label={ct.next} className="flex w-11 items-center justify-center text-foreground active:bg-muted">
               <IconChevronRight className="h-4 w-4" />
             </button>
           </div>
           <h2 className="min-w-0 truncate text-sm font-semibold capitalize text-foreground">{title}</h2>
         </div>
-        <div className="grid h-8 gap-0.5 rounded-full bg-muted p-0.5" style={{ gridTemplateColumns: `repeat(${views.length}, minmax(0, 1fr))` }}>
+        <div className="grid h-11 gap-0.5 rounded-full bg-muted p-0.5" style={{ gridTemplateColumns: `repeat(${views.length}, minmax(0, 1fr))` }}>
           {views.map(v => (
             <button
               key={v}
               type="button"
               onClick={() => calendar.setView(v)}
-              className={`truncate rounded-full px-1 text-center text-[13px] font-medium transition-colors ${view === v ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}
+              className={`truncate rounded-full px-1 text-center text-sm font-medium transition-colors ${view === v ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}
             >
               {pillLabel(v)}
             </button>
@@ -637,7 +637,7 @@ export function CalendarWidget(props: CalendarWidgetProps) {
           the page flow, WITH its side margins — the shared time axis must not
           be cut into pieces. Full-bleed + separate cards with edge peek is the
           CONTAINER pattern (KanbanWidget columns, StatCardRow) only. */}
-      <div className="rounded-[27px] bg-card shadow-lg overflow-hidden">
+      <div className="rounded-2xl bg-card shadow-lg overflow-hidden">
         {toolbar !== false && (
           <div className="border-b border-input bg-secondary px-4 py-2.5">
             <CalendarToolbar calendar={builtInCalendar} locale={locale} views={views} narrow={narrow} />
@@ -647,7 +647,7 @@ export function CalendarWidget(props: CalendarWidgetProps) {
           <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-destructive/30 bg-destructive/10 px-4 py-2 text-sm font-medium text-destructive">
             <IconAlertCircle size={16} className="shrink-0" />
             <span className="min-w-0 flex-1">{reject.notice}</span>
-            <button type="button" onClick={reject.dismiss} aria-label={CAL_TEXTS[i18nLocale].dismiss} className="shrink-0 rounded p-0.5 transition-colors hover:bg-destructive/10">
+            <button type="button" onClick={reject.dismiss} aria-label={CAL_TEXTS[i18nLocale].dismiss} className="shrink-0 rounded-sm p-0.5 transition-colors hover:bg-destructive/10">
               <IconX size={14} />
             </button>
           </div>
@@ -1113,7 +1113,7 @@ function MonthWeekRow({ week, ctx, dnd, geom, cellRefs, events, maxEventsPerDay,
           style={{ top: `${34 + previewBar.lane * 24}px`, left: `calc(${(previewBar.colStart / 7) * 100}% + 4px)`, width: `calc(${(previewBar.span / 7) * 100}% - 8px)`, height: '20px' }}
         >
           <div className={`flex h-full w-full items-center gap-1 overflow-hidden rounded-md border-2 border-dashed border-primary px-1.5 text-xs font-semibold ${TONE_BAR[previewTone]}`}>
-            <span className="shrink-0 rounded bg-primary px-1 py-0.5 text-[10px] font-bold leading-none text-primary-foreground tabular-nums">{format(preview!.start, 'd. MMM', { locale })}</span>
+            <span className="shrink-0 rounded-sm bg-primary px-1 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground tabular-nums">{format(preview!.start, 'd. MMM', { locale })}</span>
           </div>
         </div>
       )}
@@ -1407,7 +1407,7 @@ function WeekView(ctx: ViewContext) {
           {stripPreviewBar && (
             <div className="pointer-events-none absolute z-30" style={{ top: `${4 + stripPreviewBar.lane * stripLanePx}px`, left: `calc(${(stripPreviewBar.colStart / days.length) * 100}% + 2px)`, width: `calc(${(stripPreviewBar.span / days.length) * 100}% - 4px)`, height: `${stripBarPx}px` }}>
               <div className={`flex h-full w-full items-center gap-1 overflow-hidden rounded-md border-2 border-dashed border-primary px-1.5 text-xs font-semibold ${TONE_BAR[previewTone]}`}>
-                <span className="shrink-0 rounded bg-primary px-1 py-0.5 text-[10px] font-bold leading-none text-primary-foreground tabular-nums">{format(preview!.start, 'd. MMM', { locale })}</span>
+                <span className="shrink-0 rounded-sm bg-primary px-1 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground tabular-nums">{format(preview!.start, 'd. MMM', { locale })}</span>
               </div>
             </div>
           )}
@@ -1597,7 +1597,7 @@ function WeekDayColumn({ day, events, ctx, dnd, geom, colRefs, hours, hourPx, da
           className="pointer-events-none absolute inset-x-1 z-30 flex items-start overflow-hidden rounded-md border-2 border-dashed border-primary bg-primary/15 px-1.5 py-0.5"
           style={{ top: Math.max(0, previewTop), height: previewHeight }}
         >
-          <span className="rounded bg-primary px-1 py-0.5 text-[10px] font-bold leading-none text-primary-foreground tabular-nums">{previewLabel}</span>
+          <span className="rounded-sm bg-primary px-1 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground tabular-nums">{previewLabel}</span>
         </div>
       )}
     </div>
@@ -1716,7 +1716,7 @@ function YearView(ctx: ViewContext) {
                     type="button"
                     onClick={() => ctx.onEmptyClick?.(day)}
                     title={count > 0 ? `${format(day, 'd. MMM', { locale })} · ${count}` : format(day, 'd. MMM', { locale })}
-                    className={`relative aspect-square rounded text-[11px] leading-none flex items-center justify-center transition-colors ${tint} ${outside ? 'text-muted-foreground/40' : heated ? 'font-medium text-primary-foreground' : 'text-foreground'} ${isToday(day) ? 'ring-1 ring-inset ring-primary' : ''} ${ctx.onEmptyClick ? 'cursor-pointer hover:bg-muted' : ''}`}
+                    className={`relative aspect-square rounded-sm text-[11px] leading-none flex items-center justify-center transition-colors ${tint} ${outside ? 'text-muted-foreground/40' : heated ? 'font-medium text-primary-foreground' : 'text-foreground'} ${isToday(day) ? 'ring-1 ring-inset ring-primary' : ''} ${ctx.onEmptyClick ? 'cursor-pointer hover:bg-muted' : ''}`}
                   >
                     {format(day, 'd', { locale })}
                     {!heatmap && !outside && count > 0 && (
@@ -1796,15 +1796,15 @@ function EventList({ ctx, from, to, emptyLabel }: { ctx: ViewContext; from: Date
 
 export function CalendarSkeleton() {
   return (
-    <div className="rounded-[27px] bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
+    <div className="rounded-2xl bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
       <div className="grid grid-cols-7 border-b border-input bg-secondary">
-        {Array.from({ length: 7 }).map((_, i) => <div key={i} className="px-3 py-2"><div className="mx-auto h-3 w-6 rounded bg-muted" /></div>)}
+        {Array.from({ length: 7 }).map((_, i) => <div key={i} className="px-3 py-2"><div className="mx-auto h-3 w-6 rounded-sm bg-muted" /></div>)}
       </div>
       <div className="grid grid-cols-7">
         {Array.from({ length: 35 }).map((_, i) => (
           <div key={i} className="min-h-[112px] border-b border-r border-border p-2 last:border-r-0">
             <div className="h-5 w-5 rounded-full bg-muted" />
-            {i % 3 === 0 && <div className="mt-2 h-4 w-full rounded bg-muted" />}
+            {i % 3 === 0 && <div className="mt-2 h-4 w-full rounded-sm bg-muted" />}
           </div>
         ))}
       </div>
@@ -1824,7 +1824,7 @@ type CalendarErrorProps = {
 export function CalendarError({ error, title = 'Kalender konnte nicht geladen werden', onRetry, retryLabel = 'Erneut versuchen', icon: Icon = IconAlertCircle, className }: CalendarErrorProps) {
   const message = typeof error === 'string' ? error : error.message;
   return (
-    <div className={`flex flex-col items-center justify-center gap-4 rounded-[27px] bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
+    <div className={`flex flex-col items-center justify-center gap-4 rounded-2xl bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
       <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive"><Icon size={22} /></div>
       <div className="flex flex-col gap-1 max-w-md px-6">
         <h3 className="font-semibold text-foreground">{title}</h3>

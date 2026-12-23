@@ -61,7 +61,7 @@ function FileThumbnail({ url, alt }: { url: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className="h-10 w-10 rounded bg-muted flex items-center justify-center shrink-0">
+      <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center shrink-0">
         <IconFile className="h-5 w-5 text-muted-foreground" />
       </div>
     );
@@ -71,7 +71,7 @@ function FileThumbnail({ url, alt }: { url: string; alt: string }) {
       src={url}
       alt={alt}
       onError={() => setFailed(true)}
-      className="h-10 w-10 rounded object-cover shrink-0 border bg-muted"
+      className="h-10 w-10 rounded-sm object-cover shrink-0 border bg-muted"
     />
   );
 }
@@ -174,7 +174,7 @@ function AddAttachmentDialog({ open, onClose, onCreated, appId, recordId }: AddD
 
   return (
     <Dialog open={open} onOpenChange={v => !v && !busy && onClose()}>
-      <DialogContent className="max-w-md">
+      <DialogContent aria-modal="true" className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <IconPaperclip className="h-4 w-4" />
@@ -418,7 +418,7 @@ export function AttachmentsSection({ appId, recordId, readOnly = false }: Attach
                   {att.type === 'file' && att.value ? (
                     <FileThumbnail url={att.value} alt={att.label ?? ''} />
                   ) : (
-                    <div className="h-10 w-10 rounded bg-muted flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center shrink-0">
                       <TypeIcon type={att.type} className="h-5 w-5 text-muted-foreground" />
                     </div>
                   )}
@@ -453,7 +453,7 @@ export function AttachmentsSection({ appId, recordId, readOnly = false }: Attach
                     {att.type === 'json' && att.value && (
                       <>
                         <p className="text-sm font-medium truncate">{att.label ?? 'JSON'}</p>
-                        <pre className="text-[11px] text-muted-foreground bg-muted/40 rounded px-1.5 py-1 mt-0.5 overflow-x-auto max-h-24 font-mono">
+                        <pre className="text-[11px] text-muted-foreground bg-muted/40 rounded-sm px-1.5 py-1 mt-0.5 overflow-x-auto max-h-24 font-mono">
                           {(() => { try { return JSON.stringify(JSON.parse(att.value!), null, 2); } catch { return att.value; } })()}
                         </pre>
                       </>

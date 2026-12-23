@@ -170,8 +170,8 @@ export function DatePicker({
           type="button"
           aria-invalid={invalid || undefined}
           style={{ minWidth: 0 }}
-          className={`flex h-9 max-sm:h-11 w-full min-w-0 max-w-full items-center gap-2 rounded-md border bg-transparent scheme-dark:bg-input/30 px-3 py-1 text-base md:text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]
-            ${invalid ? 'border-destructive' : 'border-input'}`}
+          data-field=""
+          className={`klar-input-field flex max-sm:h-11 w-full min-w-0 max-w-full items-center gap-2 text-left${invalid ? ' border-destructive' : ''}`}
         >
           {mode === 'datetime'
             ? <IconClock size={14} className="shrink-0 text-muted-foreground" />

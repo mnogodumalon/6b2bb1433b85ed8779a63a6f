@@ -70,11 +70,11 @@ export default function IntentsAdmin() {
     >
 
       {INTENTS.length === 0 && createJobs.length === 0 ? (
-        <div className="rounded-[27px] bg-card shadow-lg p-8 text-center text-muted-foreground">
+        <div className="rounded-2xl bg-card shadow-lg p-8 text-center text-muted-foreground">
           {t('ia_empty')}
         </div>
       ) : (
-        <div className="rounded-[27px] bg-card shadow-lg overflow-hidden divide-y divide-border">
+        <div className="rounded-2xl bg-card shadow-lg overflow-hidden divide-y divide-border">
           {createJobs.map(j => (
             <JobStateRow key={j.id} job={j} onRetry={retry} onDismissed={() => void refresh()} />
           ))}

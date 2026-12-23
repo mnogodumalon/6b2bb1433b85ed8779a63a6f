@@ -62,7 +62,7 @@ export function PickExistingDialog({ open, onClose, title, description, items, o
 
   return (
     <Dialog open={open} onOpenChange={v => !v && onClose()}>
-      <DialogContent>
+      <DialogContent aria-modal="true">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description ?? t('pick_description')}</DialogDescription>

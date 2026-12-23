@@ -32,7 +32,7 @@ export function JoinCard({ recordId }: { recordId: string }) {
     URL.revokeObjectURL(a.href);
   };
   return (
-    <div className="flex flex-col items-center gap-3 rounded-[27px] bg-card p-6 shadow-lg">
+    <div className="flex flex-col items-center gap-3 rounded-2xl bg-card p-6 shadow-lg">
       <QrCode value={link} size={220} title={tx('QR-Code zum Mitmachen')} />
       <p className="break-all text-center text-xs text-muted-foreground">{tx('Oder öffne:')} {link}</p>
       <Button variant="outline" size="sm" onClick={download}>{tx('Als SVG speichern')}</Button>

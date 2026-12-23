@@ -190,8 +190,9 @@ if (!isPublic) {
 // and presses through to the success page — only where types are green
 // (a red tsc makes the bundle error a duplicate).
 // The walk needs the shadcn primitives the E2B template ships (src/components/ui);
-// a bare generator tree (a local test project) says so instead of failing.
-const hasPrimitives = existsSync(resolve('src/components/ui')) || Boolean(process.env.RENDER_SMOKE_ALIASES);
+// a bare generator tree (a local test project) says so instead of failing. The generator ships eight of
+// them itself since 0.0.715, so the folder alone proves nothing: skeleton.tsx is one only the template has.
+const hasPrimitives = existsSync(resolve('src/components/ui/skeleton.tsx')) || Boolean(process.env.RENDER_SMOKE_ALIASES);
 // 0.0.684 (gold's relay 2): a public VIEW over a generated hook is walked too — through its route, with the example
 // records — and the lane gets what the visitor READS on every screen (`--transcript`) and the findings nobody is sure
 // of in full, before it says done. Red only for a certain finding, as in the band; the rest is reading material.
@@ -211,7 +212,7 @@ if (publicView && problems.length === 0 && hasPrimitives) {
   if (sm.stderr) process.stderr.write(sm.stderr);
   if (sm.status !== 0) problems.push('scripts/render-smoke.mjs red');
 } else if (!isPublic && problems.length === 0) {
-  console.log('check-staging: rendered walk skipped (no src/components/ui in this tree)');
+  console.log('check-staging: rendered walk skipped (the template\'s src/components/ui is not in this tree)');
 }
 
 if (problems.length > 0) {

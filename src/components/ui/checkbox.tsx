@@ -1,11 +1,12 @@
-"use client"
-
+// klar:primitive — generator-owned (Klar design system). An update replaces this file; edits here do not survive.
 import * as React from "react"
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
 import { IconCheck } from '@tabler/icons-react'
 
 import { cn } from "@/lib/utils"
 
+/* The DS has no checkbox recipe: the field's frame (border-default-secondary), the 5px corner, no fill
+   until checked, brand when checked. */
 function Checkbox({
   className,
   ...props
@@ -14,7 +15,9 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer border-input dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        "peer size-4 shrink-0 rounded-xs border border-input bg-transparent",
+        "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+        "aria-invalid:border-destructive disabled:cursor-not-allowed disabled:border-border disabled:data-[state=checked]:bg-muted disabled:data-[state=checked]:text-muted-foreground",
         className
       )}
       {...props}

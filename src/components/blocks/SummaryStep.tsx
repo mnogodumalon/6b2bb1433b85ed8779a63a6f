@@ -178,7 +178,7 @@ export function SummaryStep({
                 <button
                   type="button"
                   onClick={() => edit(step, groupEdit.fieldId)}
-                  className="normal-case tracking-normal text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded"
+                  className="normal-case tracking-normal text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-sm"
                 >
                   {t('ss_change_selection')}
                 </button>
@@ -200,7 +200,7 @@ export function SummaryStep({
                     <button
                       type="button"
                       onClick={() => edit(row.step, row.fieldId)}
-                      className="text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded"
+                      className="text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-sm"
                       aria-label={`${t('ss_change')}: ${row.label}`}
                     >
                       {t('ss_change')}
@@ -215,7 +215,7 @@ export function SummaryStep({
       })}
 
       {settingRows.length > 0 && (
-        <section className="rounded-[27px] bg-card shadow-lg overflow-hidden" aria-label={t('ss_set_by_flow')} data-journey-settings="">
+        <section className="rounded-2xl bg-card shadow-lg overflow-hidden" aria-label={t('ss_set_by_flow')} data-journey-settings="">
           <h3 className="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-secondary border-b border-input">
             {t('ss_set_by_flow')}
           </h3>
@@ -226,7 +226,7 @@ export function SummaryStep({
                 <dd className="text-sm font-medium break-words min-w-0 col-span-2 @md:col-span-1 order-3 @md:order-none">{withRecordNames(row.value, t('v_record_unnamed'))}</dd>
                 <div className="justify-self-end">
                   {row.href && (
-                    <a href={row.href} className="text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded" aria-label={`${t('ss_change')}: ${row.label}`}>
+                    <a href={row.href} className="text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-sm" aria-label={`${t('ss_change')}: ${row.label}`}>
                       {t('ss_change')}
                     </a>
                   )}
@@ -240,11 +240,11 @@ export function SummaryStep({
       {openNotices.length > 0 && (
         <div className="space-y-2" data-journey-notices="">
           {openNotices.map(n => (
-            <div key={n.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm">
-              <span className="min-w-0 flex-1">{n.question} {t('ss_notice_assumed', { value: n.assumed })} <span className="text-muted-foreground">{t('ss_notice_once')}</span></span>
+            <div key={n.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-accent-border bg-accent text-accent-foreground px-4 py-3 text-sm">
+              <span className="min-w-0 flex-1">{n.question} {t('ss_notice_assumed', { value: n.assumed })} {t('ss_notice_once')}</span>
               <span className="flex gap-1">
-                <button type="button" onClick={() => seenNotice(n.id)} className="rounded-lg border border-border px-3 py-1 font-semibold hover:bg-secondary">{t('ss_notice_ok')}</button>
-                <a href={`#/verwaltung/anwendung?line=question:${n.id}`} className="rounded-lg px-3 py-1 font-semibold text-primary hover:underline">{t('ss_change')}</a>
+                <button type="button" onClick={() => seenNotice(n.id)} className="rounded-sm border border-accent-border px-3 py-1 font-semibold hover:bg-accent-hover">{t('ss_notice_ok')}</button>
+                <a href={`#/verwaltung/anwendung?line=question:${n.id}`} className="rounded-sm px-3 py-1 font-semibold underline-offset-2 hover:underline">{t('ss_change')}</a>
               </span>
             </div>
           ))}

@@ -1,8 +1,16 @@
+// klar:primitive — generator-owned (Klar design system). An update replaces this file; edits here do not survive.
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
 import { IconX } from '@tabler/icons-react'
 
 import { cn } from "@/lib/utils"
+import { coreLocale } from "@/i18n"
+
+/* A sheet is a modal like <Dialog>: same scrim, same panel surface, frame and shadow, the same close button —
+   and, having one, it does not close on a click on the scrim. (Its own label table: an update may replace
+   this file and leave a dashboard's changed dialog.tsx, so the two never import each other.) */
+const CLOSE_LABEL: Record<string, string> = { de: "Schließen", en: "Close", cs: "Zavřít" }
+const closeLabel = () => CLOSE_LABEL[coreLocale] ?? CLOSE_LABEL.en
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -34,7 +42,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
+        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-scrim",
         className
       )}
       {...props}
@@ -46,6 +54,7 @@ function SheetContent({
   className,
   children,
   side = "right",
+  onPointerDownOutside,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
@@ -55,8 +64,14 @@ function SheetContent({
       <SheetOverlay />
       <SheetPrimitive.Content
         data-slot="sheet-content"
+        aria-modal="true"
+        // typed by what it needs: the handler only calls preventDefault
+        onPointerDownOutside={(event: { preventDefault(): void }) => {
+          onPointerDownOutside?.(event as never)
+          event.preventDefault()
+        }}
         className={cn(
-          "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
+          "bg-card text-card-foreground border-border-subtle data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
           side === "right" &&
             "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
           side === "left" &&
@@ -70,9 +85,12 @@ function SheetContent({
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
-          <IconX className="size-4" />
-          <span className="sr-only">Close</span>
+        <SheetPrimitive.Close
+          data-slot="sheet-close"
+          aria-label={closeLabel()}
+          className="klar-icon-button-transparent absolute top-4 right-4 max-sm:top-2.5 max-sm:right-2.5 max-sm:size-11"
+        >
+          <IconX className="size-6" />
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>

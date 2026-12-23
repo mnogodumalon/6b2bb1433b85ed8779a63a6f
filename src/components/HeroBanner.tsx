@@ -37,13 +37,13 @@ interface HeroBannerProps {
 
 const TONE_SHELL: Record<HeroBannerTone, string> = {
   destructive: 'border-destructive/20 bg-destructive/10 text-destructive',
-  warning: 'border-warning/30 bg-warning/10 text-warning',
-  primary: 'border-primary/20 bg-primary/10 text-primary',
+  warning: 'border-warning-border bg-warning-soft text-warning-soft-foreground',
+  primary: 'border-accent-border bg-accent text-accent-foreground',
 };
 const TONE_BUTTON: Record<HeroBannerTone, string> = {
   destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-  warning: 'bg-warning-strong text-warning-strong-foreground hover:bg-warning-strong/90',
-  primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
+  warning: 'bg-warning-strong text-warning-strong-foreground hover:bg-warning-strong-hover',
+  primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
 };
 
 export function HeroBanner({ children, action, icon, tone = 'destructive', className }: HeroBannerProps) {

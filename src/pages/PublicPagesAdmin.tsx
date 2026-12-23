@@ -194,11 +194,11 @@ export default function PublicPagesAdmin() {
           <IconLoader2 size={28} stroke={1.5} className="animate-spin text-muted-foreground" />
         </div>
       ) : entries.length === 0 && createJobs.length === 0 ? (
-        <div className="rounded-[27px] bg-card shadow-lg p-8 text-center text-muted-foreground">
+        <div className="rounded-2xl bg-card shadow-lg p-8 text-center text-muted-foreground">
           {t('ppa_empty')}
         </div>
       ) : (
-        <div className="rounded-[27px] bg-card shadow-lg overflow-hidden divide-y divide-border">
+        <div className="rounded-2xl bg-card shadow-lg overflow-hidden divide-y divide-border">
           {createJobs.map(j => (
             <JobStateRow key={j.id} job={j} onRetry={retryJob} onDismissed={() => void refreshJobs()} />
           ))}
@@ -348,7 +348,7 @@ export default function PublicPagesAdmin() {
       />
 
       <Dialog open={!!confirmPage} onOpenChange={v => !v && setConfirmSlug(null)}>
-        <DialogContent>
+        <DialogContent aria-modal="true">
           <DialogHeader>
             <DialogTitle>{t('ppa_confirm_title')}</DialogTitle>
             <DialogDescription>{confirmPage?.title}</DialogDescription>
@@ -375,7 +375,7 @@ export default function PublicPagesAdmin() {
       </Dialog>
 
       <Dialog open={!!linksSlug} onOpenChange={v => !v && setLinksSlug(null)}>
-        <DialogContent>
+        <DialogContent aria-modal="true">
           <DialogHeader>
             <DialogTitle>{t('ppa_links_title')}</DialogTitle>
             <DialogDescription>{t('ppa_links_intro')}</DialogDescription>
@@ -461,7 +461,7 @@ export default function PublicPagesAdmin() {
       </Dialog>
 
       <Dialog open={!!qr} onOpenChange={v => !v && setQr(null)}>
-        <DialogContent>
+        <DialogContent aria-modal="true">
           <DialogHeader>
             <DialogTitle>{t('ppa_qr_title')}</DialogTitle>
             <DialogDescription>{qr?.label}</DialogDescription>

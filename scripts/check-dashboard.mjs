@@ -251,7 +251,8 @@ if (gridIdx >= 0) {
     if (p === -1) break;
     const windowSrc = code.slice(p, p + 800);
     const m = windowSrc.match(widgetTag);
-    if (m && windowSrc.slice(0, m.index).includes('rounded-[27px]')) {
+    // any own card corner counts: `rounded-[27px]` was the look before the Klar DS, `rounded-2xl` is today's
+    if (m && /\brounded-(\[\d+px\]|lg|xl|2xl|3xl)/.test(windowSrc.slice(0, m.index))) {
       errors.push(`primary slot wraps <${m[1]}> in an own rounded card — widgets bring their card chrome themselves; remove the wrapper (and its glued heading), pass the widget bare.`);
     }
     from = p + 9;

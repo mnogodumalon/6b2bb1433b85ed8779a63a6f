@@ -418,7 +418,7 @@ export function KanbanWidget(props: KanbanWidgetProps) {
           with padding, so the FIRST column aligns with the page content while
           a clipped next column runs UNDER the physical screen edge. */}
       <div
-        className={narrow ? '' : 'rounded-[27px] bg-card shadow-lg overflow-hidden'}
+        className={narrow ? '' : 'rounded-2xl bg-card shadow-lg overflow-hidden'}
         style={narrow && (edge.left > 0 || edge.right > 0) ? { marginLeft: -edge.left, marginRight: -edge.right } : undefined}
       >
         {reject.notice && (
@@ -430,7 +430,7 @@ export function KanbanWidget(props: KanbanWidgetProps) {
           >
             <IconAlertCircle size={16} className="shrink-0" />
             <span className="min-w-0 flex-1">{reject.notice}</span>
-            <button type="button" onClick={reject.dismiss} aria-label={KB[i18nLocale].dismiss} className="shrink-0 rounded p-0.5 transition-colors hover:bg-destructive/10">
+            <button type="button" onClick={reject.dismiss} aria-label={KB[i18nLocale].dismiss} className="shrink-0 rounded-sm p-0.5 transition-colors hover:bg-destructive/10">
               <IconX size={14} />
             </button>
           </div>
@@ -503,7 +503,7 @@ export function KanbanWidget(props: KanbanWidgetProps) {
                       onClick={() => { if (dnd.consumeClick()) return; toggleCollapsed(col.key); }}
                       aria-expanded={true}
                       aria-label={KB[i18nLocale].collapseColumn(columnAriaLabel(col))}
-                      className="shrink-0 rounded p-0.5 max-sm:p-2 text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+                      className="shrink-0 rounded-sm p-0.5 max-sm:p-2 text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
                     >
                       <IconChevronsLeft className="h-3.5 w-3.5 max-sm:h-5 max-sm:w-5" />
                     </button>
@@ -582,11 +582,11 @@ function CardView({ card, dnd, geom, onCardClick, renderCard, narrow = false }: 
 
 export function KanbanSkeleton() {
   return (
-    <div className="rounded-[27px] bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
+    <div className="rounded-2xl bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
       <div className="grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
         {Array.from({ length: 4 }).map((_, c) => (
           <div key={c} className="border-l border-border first:border-l-0">
-            <div className="border-b border-input bg-secondary px-3 py-2"><div className="h-3 w-20 rounded bg-muted" /></div>
+            <div className="border-b border-input bg-secondary px-3 py-2"><div className="h-3 w-20 rounded-sm bg-muted" /></div>
             <div className="flex flex-col gap-1.5 p-1.5">
               {Array.from({ length: 3 - (c % 2) }).map((_, r) => <div key={r} className="h-12 rounded-md bg-muted" />)}
             </div>
@@ -609,7 +609,7 @@ type KanbanErrorProps = {
 export function KanbanError({ error, title = KB[i18nLocale].errorTitle, onRetry, retryLabel = KB[i18nLocale].retry, icon: Icon = IconAlertCircle, className }: KanbanErrorProps) {
   const message = typeof error === 'string' ? error : error.message;
   return (
-    <div className={`flex flex-col items-center justify-center gap-4 rounded-[27px] bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
+    <div className={`flex flex-col items-center justify-center gap-4 rounded-2xl bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
       <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive"><Icon size={22} /></div>
       <div className="flex flex-col gap-1 max-w-md px-6">
         <h3 className="font-semibold text-foreground">{title}</h3>

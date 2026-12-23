@@ -77,7 +77,7 @@ export function ChoiceGroup({
             className={`inline-flex min-h-11 items-center gap-2 rounded-full border pl-2.5 pr-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
               selected
                 ? 'border-primary bg-accent text-accent-foreground'
-                : 'border-input bg-muted/40 text-foreground hover:border-foreground/30 hover:bg-card'
+                : 'border-input bg-background text-foreground hover:border-muted-foreground hover:bg-card'
             }`}
           >
             {/* min-h-11 = 44 px: a thumb's target (K8 — hand-made vote buttons were 30 px high) */}

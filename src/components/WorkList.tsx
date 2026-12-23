@@ -64,7 +64,7 @@ export function WorkList({ title, icon, items, onItemClick, empty, max = 5, clas
   const visible = all ? items : items.slice(0, max);
   const rest = items.length - visible.length;
   return (
-    <section className={`rounded-[27px] bg-card p-5 shadow-lg overflow-hidden ${className ?? ''}`}>
+    <section className={`rounded-2xl bg-card p-5 shadow-lg overflow-hidden ${className ?? ''}`}>
       <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {icon}
         <span className="min-w-0 truncate">{title}</span>
@@ -89,7 +89,7 @@ export function WorkList({ title, icon, items, onItemClick, empty, max = 5, clas
               <button
                 type="button"
                 onClick={() => onItemClick(item.id)}
-                className="flex w-full items-center gap-2 rounded-xl px-2 py-3 text-left hover:bg-muted/40 transition-colors"
+                className="flex w-full items-center gap-2 rounded-xl px-2 py-3 text-left hover:bg-muted transition-colors"
               >
                 {item.icon ? <span className="shrink-0 text-muted-foreground">{item.icon}</span> : null}
                 <span className="min-w-0 flex-1">

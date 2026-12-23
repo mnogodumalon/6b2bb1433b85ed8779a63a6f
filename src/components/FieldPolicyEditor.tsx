@@ -54,8 +54,8 @@ function SchemePreview({ look, caption, title }: { look: Look; caption: string; 
   return (
     <figure className="flex min-w-0 flex-1 flex-col gap-1.5" data-scheme-preview="">
       <div className="flex h-[168px] flex-col gap-2 rounded-xl border p-3" style={{ background: look.bg, borderColor: look.line }} aria-hidden="true">
-        <div className="truncate text-sm font-bold" style={{ color: look.fg }}>{title}</div>
-        <div className="h-2 w-2/3 rounded" style={{ background: look.sub, opacity: 0.5 }} />
+        <div className="truncate text-sm font-semibold" style={{ color: look.fg }}>{title}</div>
+        <div className="h-2 w-2/3 rounded-sm" style={{ background: look.sub, opacity: 0.5 }} />
         <div className="flex flex-col gap-1.5 rounded-lg border p-2" style={{ background: look.card, borderColor: look.line }}>
           <div className="h-5 rounded-md border" style={{ background: look.bg, borderColor: look.line }} />
           <div className="h-5 rounded-md border" style={{ background: look.bg, borderColor: look.line }} />
@@ -396,7 +396,7 @@ export function FieldPolicyEditor(props: FieldPolicyEditorProps) {
           <IconLoader2 size={24} stroke={1.5} className="animate-spin text-muted-foreground" />
         </div>
       ) : nothingToAdjust ? (
-        <div className="rounded-[27px] bg-card shadow-lg p-8 text-center text-muted-foreground">{emptyText ?? t('ppa_nothing_to_adjust')}</div>
+        <div className="rounded-2xl bg-card shadow-lg p-8 text-center text-muted-foreground">{emptyText ?? t('ppa_nothing_to_adjust')}</div>
       ) : (
         <div className="space-y-8">
           {cat.entities.map(ent => {

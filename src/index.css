@@ -87,6 +87,18 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-scrim: var(--scrim);
+  --color-border-subtle: var(--border-subtle);
+  --color-primary-hover: var(--primary-hover);
+  --color-warning-strong-hover: var(--warning-strong-hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-border: var(--accent-border);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-success-border: var(--success-border);
   --color-info: var(--info);
   --color-info-border: var(--info-border);
   --color-text-subtle: var(--text-subtle);
@@ -113,6 +125,18 @@
   --radius-md: 0.625rem;
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
+  /* The DS knows three radii (5, 10, 20px). The steps Tailwind has beyond them are set onto the nearest,
+     so a class in ANY file — an agent-written page too — lands on the scale: xs was 2px, 2xl 16px, 3xl 24px. */
+  --radius-xs: 0.3125rem;
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+  /* The DS has the weights 400, 500, 600 — `font-bold` and heavier are its semibold. */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+  /* 30px is not on the DS scale (12, 14, 16, 20, 24, 32): `text-3xl` is klar-text-desktop-title-hero. */
+  --text-3xl: 2rem;
   /* Figma shadows: subtle warm grey + soft card elevation */
   --shadow-sm: var(--elevation-sm);
   --shadow: var(--elevation-sm);
@@ -158,6 +182,14 @@
      explicitly in their own components. */
   @media (max-width: 639px) {
     [data-slot="button"] {
+      min-height: 2.75rem;
+    }
+    /* an icon button stays as wide as it is high */
+    [data-slot="button"][data-icon] {
+      min-width: 2.75rem;
+    }
+    /* a field is a touch target too (the DS's field hugs its text: 37px) */
+    [data-slot="input"], [data-slot="select-trigger"], [data-field] {
       min-height: 2.75rem;
     }
   }
@@ -218,8 +250,23 @@
   --warning-strong-foreground: #f9f8f7; /* klar: color-text-warning-on-secondary */
 
   --border: #e5e7eb;                 /* klar: color-border-default-secondary */
-  --input: #d9d9d9;                  /* klar: color-text-default-tertiary */
+  --input: #e5e7eb;                  /* klar: color-border-default-secondary */
   --ring: #c94300;                   /* klar: color-border-brand-primary */
+  --field-focus: #767676;            /* klar: color-border-default-primary */
+  --scrim: #9b9b9b80;                /* klar: color-background-disabled-overlay */
+  --border-subtle: #f1f0ee;          /* klar: color-border-default-tertiary */
+  /* the finished soft surfaces of the DS, each with ITS text and frame — never a token mixed with opacity
+     (`bg-primary/10`, `border-warning/30`): that hits no token and drifts apart in light and dark */
+  --primary-hover: #e2540e;          /* klar: color-background-brand-primary-hover */
+  --warning-strong-hover: #974307;   /* klar: color-background-warning-secondary-hover */
+  --accent-hover: #ffd4b8;           /* klar: color-background-brand-secondary-hover */
+  --accent-border: #b83d00;          /* klar: color-border-brand-secondary */
+  --warning-soft: #ffe9a0;           /* klar: color-background-warning-primary */
+  --warning-soft-foreground: #ab5f0a; /* klar: color-text-warning-on-primary */
+  --warning-border: #974307;         /* klar: color-border-warning-secondary */
+  --success-soft: #f3fed6;           /* klar: color-background-positive-primary */
+  --success-soft-foreground: #054c08; /* klar: color-text-positive-on-primary */
+  --success-border: #166534;         /* klar: color-border-positive-secondary */
 
   --chart-1: #c94300;                /* klar: color-background-brand-primary */
   --chart-2: #1e40af;                /* klar: color-text-link */
@@ -282,8 +329,21 @@
   --warning-strong-foreground: #ffda6e; /* klar: color-text-warning-on-secondary */
 
   --border: #3d3d3d;                 /* klar: color-border-default-secondary */
-  --input: #5c5c5c;                  /* klar: color-text-default-tertiary */
+  --input: #3d3d3d;                  /* klar: color-border-default-secondary */
   --ring: #e2540e;                   /* klar: color-border-brand-primary */
+  --field-focus: #767676;            /* klar: color-border-default-primary */
+  --scrim: #2a292880;                /* klar: color-background-disabled-overlay */
+  --border-subtle: #2a2928;          /* klar: color-border-default-tertiary */
+  --primary-hover: #ff691f;          /* klar: color-background-brand-primary-hover */
+  --warning-strong-hover: #ab5f0a;   /* klar: color-background-warning-secondary-hover */
+  --accent-hover: #7a2800;           /* klar: color-background-brand-secondary-hover */
+  --accent-border: #ff691f;          /* klar: color-border-brand-secondary */
+  --warning-soft: #3a2300;           /* klar: color-background-warning-primary */
+  --warning-soft-foreground: #ffe9a0; /* klar: color-text-warning-on-primary */
+  --warning-border: #f8bd70;         /* klar: color-border-warning-secondary */
+  --success-soft: #1c3022;           /* klar: color-background-positive-primary */
+  --success-soft-foreground: #6ee76a; /* klar: color-text-positive-on-primary */
+  --success-border: #16a34a;         /* klar: color-border-positive-secondary */
 
   --chart-1: #e2540e;                /* klar: color-background-brand-primary */
   --chart-2: #60a5fa;                /* klar: color-text-link */
@@ -304,13 +364,17 @@
   --info-border: #1e3a8a;            /* klar: color-background-info-secondary */
   --nav-here: #e2540e;               /* klar: color-text-brand-primary */
 
-  /* A shadow is invisible on a dark page: every elevation also draws a hairline
-     (background-neutral-tertiary / border-default-secondary), else a card and the page run together. */
-  --elevation-sm: 0 0 0 1px #2a2928;
-  --elevation-md: 0 0 0 1px #2a2928, 0 4px 16px 0 rgba(0, 0, 0, 0.3);
-  --elevation-lg: 0 0 0 1px #2a2928, 0 8px 32px 0 rgba(0, 0, 0, 0.35);
-  --elevation-xl: 0 0 0 1px #3d3d3d, 0 8px 32px 0 rgba(0, 0, 0, 0.45);
-  --elevation-2xl: 0 0 0 1px #3d3d3d, 0 12px 48px 0 rgba(0, 0, 0, 0.55);
+  /* The dark halves of klar-shadow-panels / klar-shadow-modal — and a 1px line in
+     color-border-default-tertiary (#2a2928) around it. The shadows of our own are gone (0.0.712); the line
+     had to come back (0.0.713): a shadow does not show on a dark page, and a card that has no border of its
+     own — every card an agent writes is `bg-card shadow-lg` — ran into the page (#1b1a19 on #1f1f1f,
+     measured on Ci04). It is the border the DS gives a panel, drawn as a ring because the elevation is the
+     only thing such a card carries. */
+  --elevation-sm: 0 0 0 1px #2a2928, 0 0 1rem #00000029;
+  --elevation-md: 0 0 0 1px #2a2928, 0 0 1rem #00000029;
+  --elevation-lg: 0 0 0 1px #2a2928, 0 0.5rem 1rem #00000029;
+  --elevation-xl: 0 0 0 1px #2a2928, 0 0.5rem 1rem #00000029;
+  --elevation-2xl: 0 0 0 1px #2a2928, 0 0.5rem 1rem #00000029;
 }
 /* ── The palette, mirrored ──────────────────────────────────────────────
  * Tailwind's palette classes resolve to `--color-<hue>-<step>`. In the dark
@@ -597,4 +661,48 @@ la-drawer:not(:defined) {
   la-drawer:not(:defined) {
     display: none;
   }
+}
+
+/* ── Keyboard focus and scrim: one rule each, from the Klar design system ──────────────────────────
+ * OUTSIDE every layer on purpose: the primitives of the base template and many generated and
+ * agent-written controls bring their own focus utilities (a 3px ring at half opacity, `outline-none`,
+ * or nothing — a link, a list row, a calendar entry had only the browser's default), and utilities
+ * beat `@layer base`. Unlayered CSS beats them all, so every control answers the same way.
+ *
+ * Klar DS (`.klar-button:focus-visible`): the ring is an OUTLINE inside the box, `klar-stroke-focus-ring`
+ * (2px) in `color-border-brand-primary` at full strength — an outline keeps the box's size and survives
+ * forced-colors. The ring utilities' box-shadow is taken back, the control's own shadow stays.
+ * `[tabindex="-1"]` is what a script focuses (a dialog's panel, a menu's row), never a Tab stop. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+  --tw-ring-shadow: 0 0 #0000;
+}
+/* Klar DS (`.klar-input-field:focus`): a field shows no ring — its border darkens to
+ * `color-border-default-primary`. A field in error keeps its red border. */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"]),
+    textarea, select, [data-slot="select-trigger"], [data-field]):focus-visible {
+  outline: none;
+}
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="file"]),
+    textarea, select, [data-slot="select-trigger"], [data-field]):focus-visible:not([aria-invalid="true"]) {
+  border-color: var(--field-focus);
+}
+/* One scrim under every modal: `color-background-disabled-overlay`, no blur. The base template's
+ * overlays (dialog, alert dialog, sheet, drawer) say black at 50% — theirs is not ours to edit. */
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"],
+[data-slot="sheet-overlay"],
+[data-slot="drawer-overlay"] {
+  background-color: var(--scrim);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── A text button's corner is the design system's, whatever the page says (0.0.715) ────────────────
+ * 2,276 buttons of the estate carry `rounded-full` (the look before the Klar DS). The recipe's 5px
+ * (`klar-radius-buttons`) sits in the layer below the utilities, so the page's class would win; this
+ * rule is unlayered and takes the corner back (Denys 23.12.2026). An icon button keeps the DS's pill. */
+[data-slot="button"]:not([data-icon]) {
+  border-radius: 0.3125rem;
 }

@@ -137,7 +137,7 @@ interface ConfirmProps {
 function ConfirmPrompt({ open, title, description, confirmLabel, onCancel, onConfirm, destructive }: ConfirmProps) {
   return (
     <Dialog open={open} onOpenChange={v => !v && onCancel()}>
-      <DialogContent>
+      <DialogContent aria-modal="true">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
@@ -302,7 +302,7 @@ export function VersionCheck() {
             <div className="mt-2.5 flex items-center gap-2">
               <button
                 onClick={() => window.location.reload()}
-                className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary-hover transition-colors"
               >
                 {t('vc_updated_reload')}
               </button>
@@ -797,7 +797,7 @@ export function VersionCheck() {
                   type="checkbox"
                   checked={devMode}
                   onChange={e => setDevMode(e.target.checked)}
-                  className="w-4 h-4 rounded border-border text-primary focus:ring-primary"
+                  className="w-4 h-4 rounded-sm border-border text-primary focus:ring-primary"
                 />
                 <span className="text-xs text-foreground">{t('developer')}</span>
               </label>
@@ -806,7 +806,7 @@ export function VersionCheck() {
                   type="checkbox"
                   checked={betaMode}
                   onChange={e => setBetaMode(e.target.checked)}
-                  className="w-4 h-4 rounded border-border text-primary focus:ring-primary"
+                  className="w-4 h-4 rounded-sm border-border text-primary focus:ring-primary"
                 />
                 <span className="text-xs text-foreground">{t('beta_features')}</span>
               </label>

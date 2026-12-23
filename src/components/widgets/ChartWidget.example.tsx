@@ -142,7 +142,7 @@ export function HotelChartExample() {
 
       {/* …the NAMED sibling target (idiom line 4): sel.test filters THIS
              surface — in a real dashboard this is the TableWidget's rows. */}
-      <div className="rounded-[27px] bg-card px-6 py-5 shadow-lg" role="group" aria-label="Buchungen (gefiltert)">
+      <div className="rounded-2xl bg-card px-6 py-5 shadow-lg" role="group" aria-label="Buchungen (gefiltert)">
         <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
           Buchungen{sel ? ` — ${sel.label}` : ''}
         </h3>

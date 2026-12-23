@@ -737,7 +737,7 @@ function RouteNotFound() {
   const flowSlug = /^\/intents\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1];
   if (flowSlug && Object.prototype.hasOwnProperty.call(FLOW_ENTITIES, flowSlug)) {
     return (
-      <div className="max-w-xl mx-auto mt-16 rounded-[27px] bg-card shadow-lg p-8 space-y-3" role="alert" data-flow-not-built={flowSlug}>
+      <div className="max-w-xl mx-auto mt-16 rounded-2xl bg-card shadow-lg p-8 space-y-3" role="alert" data-flow-not-built={flowSlug}>
         <h1 className="text-xl font-semibold tracking-tight">{t('nf_flow_title')}</h1>
         <p className="text-sm text-muted-foreground">{t('nf_flow_message')}</p>
         <a href="#/verwaltung/anwendung" className="inline-flex text-sm font-medium text-primary hover:underline">{t('nf_flow_link')}</a>
@@ -745,7 +745,7 @@ function RouteNotFound() {
     );
   }
   return (
-    <div className="max-w-xl mx-auto mt-16 rounded-[27px] bg-card shadow-lg p-8 space-y-3" role="alert">
+    <div className="max-w-xl mx-auto mt-16 rounded-2xl bg-card shadow-lg p-8 space-y-3" role="alert">
       <h1 className="text-xl font-semibold tracking-tight">{t('nf_title')}</h1>
       <p className="text-sm text-muted-foreground break-all">{t('nf_message', { path: pathname })}</p>
       <a href="#/" className="inline-flex text-sm font-medium text-primary hover:underline">{t('nf_back')}</a>

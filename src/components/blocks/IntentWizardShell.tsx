@@ -655,7 +655,7 @@ export function IntentWizardShell({
     surface ?? (forms && forms.length > 0 && !onPublicRoute ? 'card' : 'plain');
   const contentClass =
     resolvedSurface === 'card'
-      ? 'rounded-[27px] bg-card shadow-lg p-5 sm:p-8 outline-none space-y-4'
+      ? 'rounded-2xl bg-card shadow-lg p-5 sm:p-8 outline-none space-y-4'
       : 'outline-none space-y-4';
 
   return (
@@ -677,7 +677,7 @@ export function IntentWizardShell({
           )}
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              {title && <h1 className="text-2xl font-bold tracking-tight">{title}</h1>}
+              {title && <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>}
               {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -757,7 +757,7 @@ export function IntentWizardShell({
                       {isDone ? <IconCheck size={14} stroke={2.5} /> : pos}
                     </span>
                     <span
-                      className={`text-[11px] sm:text-xs font-medium leading-tight text-center max-w-[4.5rem] sm:max-w-[7rem] ${
+                      className={`text-xs font-medium leading-tight text-center max-w-[4.5rem] sm:max-w-[7rem] ${
                         isCurrent ? 'text-primary' : 'text-muted-foreground'
                       }`}
                     >
@@ -807,7 +807,7 @@ export function IntentWizardShell({
         >
           {showIntro && intro ? (
             <div
-              className={`${resolvedSurface === 'card' ? '' : 'rounded-[27px] bg-card shadow-lg p-6 sm:p-8 '}space-y-8`}
+              className={`${resolvedSurface === 'card' ? '' : 'rounded-2xl bg-card shadow-lg p-6 sm:p-8 '}space-y-8`}
               data-journey-intro=""
             >
               {/* Headline zone — the header above already carries the title. */}

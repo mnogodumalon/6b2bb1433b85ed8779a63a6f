@@ -1,16 +1,19 @@
+// klar:primitive — generator-owned (Klar design system). An update replaces this file; edits here do not survive.
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+/* `klar-input-field` (16px, 8px padding, 10px corner, frame border-default-secondary, no ring: the frame
+   darkens on focus). The recipe sits below Tailwind's utilities, so a page's `pl-9`, `h-8`, `text-sm` hold. */
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input
       type={type}
       data-slot="input"
       className={cn(
-        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
-        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+        "klar-input-field w-full min-w-0 selection:bg-primary selection:text-primary-foreground",
+        "file:mr-2 file:inline-flex file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
+        "aria-invalid:border-destructive disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-muted-foreground",
         className
       )}
       {...props}

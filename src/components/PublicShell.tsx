@@ -27,7 +27,7 @@ export function PublicCard({ strip = true, as = 'div', className = '', children,
   { strip?: boolean; as?: 'div' | 'section'; className?: string; children?: ReactNode } & Omit<HTMLAttributes<HTMLElement>, 'children'>) {
   const Tag = as;
   return (
-    <Tag className={`overflow-hidden rounded-[27px] bg-card shadow-lg ${className}`.trim()} data-public-card="" {...rest}>
+    <Tag className={`overflow-hidden rounded-2xl bg-card shadow-lg ${className}`.trim()} data-public-card="" {...rest}>
       {strip ? <div className="h-2 bg-primary" aria-hidden="true" /> : null}
       {children}
     </Tag>

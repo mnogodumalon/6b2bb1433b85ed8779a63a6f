@@ -109,7 +109,7 @@ export function PageJobDialog({ open, onOpenChange, kind, op, target, onDone, on
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent aria-modal="true">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {target ? <DialogDescription>{target.title}</DialogDescription> : null}

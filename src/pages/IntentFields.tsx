@@ -48,7 +48,7 @@ export default function IntentFields() {
       view={intent ? { to: intent.path, label: t('ia_view_flow') } : undefined}
       emptyText={legacy ? t('ia_fields_legacy') : undefined}
       above={planSentences.length ? (
-        <section className="rounded-[27px] bg-card shadow-lg px-6 py-5" data-plan-card>
+        <section className="rounded-2xl bg-card shadow-lg px-6 py-5" data-plan-card>
           <h2 className="text-base font-semibold">{t('ia_plan_title')}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t('ia_plan_hint')}</p>
           <ul className="mt-3 space-y-1 text-sm">

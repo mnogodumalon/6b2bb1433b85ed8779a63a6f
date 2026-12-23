@@ -53,10 +53,10 @@ interface StatCardProps {
 
 const TONE_CARD: Record<StatCardTone, string> = {
   default: '',
-  primary: 'border-primary/30',
-  success: 'border-success/30',
-  warning: 'border-warning/30 bg-gradient-to-b from-warning/5 to-card',
-  destructive: 'border-destructive/30 bg-gradient-to-b from-destructive/5 to-card',
+  primary: 'border-accent-border',
+  success: 'border-success-border',
+  warning: 'border-warning-border',
+  destructive: 'border-destructive',
 };
 const TONE_VALUE: Record<StatCardTone, string> = {
   default: 'text-foreground',
@@ -73,14 +73,14 @@ export function StatCard({ title, value, description, icon, tone = 'default', on
         <p className="text-sm font-medium text-muted-foreground truncate">{title}</p>
         {active ? (
           <span
-            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-bold leading-none text-background"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold leading-none text-background"
             aria-hidden
           >
             ✕
           </span>
         ) : icon}
       </div>
-      <p className={`text-2xl sm:text-3xl font-bold mt-1 sm:mt-2 truncate ${TONE_VALUE[tone]}`}>{value}</p>
+      <p className={`text-2xl sm:text-3xl font-semibold mt-1 sm:mt-2 truncate ${TONE_VALUE[tone]}`}>{value}</p>
       {description && (
         <p className="text-xs text-muted-foreground mt-0.5 sm:mt-1 truncate">{description}</p>
       )}
@@ -98,7 +98,7 @@ export function StatCard({ title, value, description, icon, tone = 'default', on
         type="button"
         onClick={onClick}
         aria-pressed={active}
-        className={`block w-full text-left transition-all hover:-translate-y-px hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shell}`}
+        className={`block w-full text-left transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shell}`}
       >
         {content}
       </button>
@@ -125,7 +125,7 @@ export function StatStripItem({ title, value, icon, tone = 'default', onClick, a
     <>
       {active ? (
         <span
-          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-bold leading-none text-background"
+          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold leading-none text-background"
           aria-hidden
         >
           ✕
@@ -135,7 +135,7 @@ export function StatStripItem({ title, value, icon, tone = 'default', onClick, a
       ) : null}
       <span className="min-w-0">
         <span className="block truncate text-xs font-medium text-muted-foreground">{title}</span>
-        <span className={`block whitespace-nowrap text-xl font-bold leading-tight tabular-nums ${TONE_VALUE[tone]}`}>{value}</span>
+        <span className={`block whitespace-nowrap text-xl font-semibold leading-tight tabular-nums ${TONE_VALUE[tone]}`}>{value}</span>
       </span>
     </>
   );

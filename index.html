@@ -103,6 +103,14 @@
             dark = DARK_AVAILABLE && (v === 'dark' || (v === 'auto' && !!mq && mq.matches));
           }
           if (d.classList.contains('dark') !== dark) d.classList.toggle('dark', dark);
+          // The design system's own colours (its recipe classes) follow `color-scheme`, ours the class
+          // `dark`. On the dashboard's routes the platform's choice sets both (adopt). A public page
+          // follows only its own „Darstellung": the owner's cookie must not turn its buttons dark on a
+          // light page, so there `color-scheme` says what the class says.
+          var isPublic = /^#\/public(\/|$)/.test(location.hash);
+          var c = chosen();
+          var want = isPublic ? (dark ? 'dark' : 'light') : (c ? SCHEME[c] : '');
+          if (d.style.colorScheme !== want) d.style.colorScheme = want;
         }
         function reread() { adopt(pinned ? 'light' : cookie()); resolve(); }
         reread();
@@ -118,6 +126,20 @@
     <link rel="stylesheet" href="/react-webcomponents/current/header-bar-widget.placeholder.css">
     <script src="/react-webcomponents/current/drawer.placeholder.js"></script>
     <link rel="stylesheet" href="/react-webcomponents/current/drawer.placeholder.css">
+    <script>
+      // The Klar design system (tokens and recipe classes), for EVERY route: the
+      // primitives (button, field, label, dialog) are its recipe classes, a public
+      // page's too. In a cascade layer between Tailwind's base and utilities, and
+      // FIRST in the head (the first statement decides the layer order):
+      // klar-ds.css has no layers, so linked plainly its recipe classes would beat
+      // every utility a page sets on a primitive. The same text as the embed's
+      // KLAR_DS_LAYERED. Appended by script: an absolute stylesheet import in the
+      // HTML or the CSS breaks vite build.
+      var klarDs = document.createElement('style');
+      klarDs.setAttribute('data-klar-ds', '');
+      klarDs.textContent = '@layer properties, theme, base, klar-ds, components, utilities;@import url("/react-webcomponents/current/klar-ds/klar-ds.css") layer(klar-ds);';
+      document.head.insertBefore(klarDs, document.head.firstChild);
+    </script>
     <script>
       // A public page (#/public/<slug>) renders no header, drawer or assistant:
       // the web-components loader and the Klar embed stay out of a visitor's
@@ -137,13 +159,8 @@
       klarEmbed.src = '/actions-agent/embed/embed.js';
       document.head.appendChild(klarEmbed);
       // Workbench (PLAN C6): claude-service's embed (flows, public pages:
-      // la-klar-public-pages-nav, la-klar-public-pages-list, …) and the Klar
-      // design tokens its elements and the actions-agent's read from :root.
-      // Both before the app mounts, like the shell's <head>.
-      var klarDs = document.createElement('link');
-      klarDs.rel = 'stylesheet';
-      klarDs.href = '/react-webcomponents/current/klar-ds/klar-ds.css';
-      document.head.appendChild(klarDs);
+      // la-klar-public-pages-nav, la-klar-public-pages-list, …). The Klar
+      // design system itself is loaded above, for every route.
       var claudeEmbed = document.createElement('script');
       claudeEmbed.type = 'module';
       claudeEmbed.src = '/claude/embed/embed.js';

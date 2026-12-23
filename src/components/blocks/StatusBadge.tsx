@@ -1,10 +1,10 @@
 // Klar DS tones (0.0.685): each status pill is one of the design system's tones — the tokens change with the
 // scheme, so a pill reads right on a light and a dark page alike (the DS has no purple: a sent invitation is brand)
-const POSITIVE = 'bg-success/10 text-success border-success/30';
-const WARNING = 'bg-warning/10 text-warning border-warning/30';
+const POSITIVE = 'bg-success-soft text-success-soft-foreground border-success-border';
+const WARNING = 'bg-warning-soft text-warning-soft-foreground border-warning-border';
 const DANGER = 'bg-destructive/10 text-destructive border-destructive/30';
 const INFO = 'bg-secondary text-info border-info-border';
-const BRAND = 'bg-accent text-accent-foreground border-primary/20';
+const BRAND = 'bg-accent text-accent-foreground border-accent-border';
 const NEUTRAL = 'bg-muted text-muted-foreground border-border';
 
 const STATUS_COLOR_MAP: Record<string, string> = {

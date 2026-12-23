@@ -799,7 +799,9 @@ export function useStepForm<E extends EntityKey>(entity: E, options: StepFormOpt
   };
 
   const summary = (): SummaryItem[] => {
-    if (untouchedOptional()) return [];
+    // An untouched optional form requires nothing, so its EMPTY fields fall out below by themselves.
+    // What it carries stays: the customer picked for a bicycle nobody entered is still an answer the
+    // person gave (0.0.708 returned nothing here and the picked customer left the review and the step marks).
     const values = valuesRef.current;
     const items: SummaryItem[] = [];
     const rangeByFrom = new Map<string, { from: string; to: string }>();

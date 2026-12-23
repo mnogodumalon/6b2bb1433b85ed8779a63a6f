@@ -14,7 +14,7 @@ index.css is pre-generated with the shared design system. Do NOT edit it.
 src/config/ai-features.ts is editable — set AI_PHOTO_SCAN['Entity'] = true to enable photo scan in dialogs.
 NEVER use Bash cat/echo/heredoc for file operations — always use Read/Write/Edit tools.
 
-Generated 211 scaffold files:
+Generated 219 scaffold files:
   - src/App.tsx
   - src/main.tsx
   - src/components/AppRouter.tsx
@@ -59,6 +59,14 @@ Generated 211 scaffold files:
   - scripts/parse-formulas.mjs
   - scripts/apply-placeholders.mjs
   - scripts/keep-placeholders.mjs
+  - src/components/ui/button.tsx
+  - src/components/ui/checkbox.tsx
+  - src/components/ui/dialog.tsx
+  - src/components/ui/input.tsx
+  - src/components/ui/label.tsx
+  - src/components/ui/select.tsx
+  - src/components/ui/sheet.tsx
+  - src/components/ui/textarea.tsx
   - src/config/intents.ts
   - src/components/IntentsNav.tsx
   - src/components/NavRows.tsx
@@ -598,7 +606,7 @@ contracts; Read one only if the contract below is insufficient.
  *                     size?: 'sm'|'md'|'lg'|'xl'    (default 'md')
  *                     media? footer?(ReactNode OR { label, onClick })
  *                     counter? onPrev? onNext? ariaLabel?
- *                     closeOnBackdropClick?(default true) onBeforeClose?
+ *                     closeOnBackdropClick?(default false) onBeforeClose?
  *                     editLabel? closeLabel? backLabel? prevLabel? nextLabel?
  *                     className? children>
  *  <RecordOverlayHost overlay={stack}                 — THE one shell per page:

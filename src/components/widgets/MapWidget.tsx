@@ -431,7 +431,7 @@ function pinHtml(tone: MapTone, count: number, icon?: MapIcon): string {
     ? `<g transform="translate(6 5.5) scale(0.667)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[icon]}</g>`
     : `<circle cx="14" cy="14" r="5.2" fill="#ffffff"/>`;
   const badge = count > 1
-    ? `<span class="absolute -right-2 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-bold leading-none text-background ring-2 ring-card">${count}</span>`
+    ? `<span class="absolute -right-2 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-semibold leading-none text-background ring-2 ring-card">${count}</span>`
     : '';
   return `<span class="relative block ${textColor} drop-shadow-md"><svg width="28" height="38" viewBox="0 0 28 38" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 24 14 24s14-14.5 14-24C28 6.27 21.73 0 14 0z" fill="currentColor"/>${head}</svg>${badge}</span>`;
 }
@@ -813,9 +813,9 @@ export function MapWidget(props: MapWidgetProps) {
           and every token-laddered overlay (fixed + --z-*, body-portalled) paints
           above it — exactly as the ladder intends. The popup's z-[1100] below is
           scoped to THIS context too (above Leaflet's 1000, below app overlays). */}
-      <div className="flex min-h-0 flex-1 flex-col rounded-[27px] bg-card shadow-lg overflow-hidden isolate">
+      <div className="flex min-h-0 flex-1 flex-col rounded-2xl bg-card shadow-lg overflow-hidden isolate">
         {dropped > 0 && (
-          <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-warning/30 bg-warning/10 px-4 py-2 text-sm font-medium text-warning">
+          <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-warning-border bg-warning-soft px-4 py-2 text-sm font-medium text-warning-soft-foreground">
             <IconAlertCircle size={16} className="shrink-0" />
             <span className="min-w-0 flex-1">
               {recordsLabel(dropped, i18nLocale)} {MW[i18nLocale].withoutLocation}
@@ -915,11 +915,11 @@ export function MapSkeleton() {
   return (
     // Mirrors the live card's fill behaviour so there is no height jump on ready.
     <div className="flex h-full flex-col">
-      <div className="flex min-h-0 flex-1 flex-col rounded-[27px] bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
+      <div className="flex min-h-0 flex-1 flex-col rounded-2xl bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
         <div className="relative min-h-[420px] flex-1 max-sm:min-h-[320px] bg-muted">
           <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 text-muted-foreground/60">
             <IconMapPin size={32} stroke={1.5} />
-            <span className="h-3 w-28 rounded bg-muted-foreground/20" />
+            <span className="h-3 w-28 rounded-sm bg-muted-foreground/20" />
           </div>
         </div>
       </div>
@@ -939,7 +939,7 @@ type MapErrorProps = {
 export function MapError({ error, title = MW[i18nLocale].errorTitle, onRetry, retryLabel = MW[i18nLocale].retry, icon: Icon = IconAlertCircle, className }: MapErrorProps) {
   const message = error instanceof Error ? error.message : typeof error === 'string' ? error : MW[i18nLocale].retryHint;
   return (
-    <div className={`flex flex-col items-center justify-center gap-4 rounded-[27px] bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
+    <div className={`flex flex-col items-center justify-center gap-4 rounded-2xl bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
       <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive"><Icon size={22} /></div>
       <div className="flex flex-col gap-1 max-w-md px-6">
         <h3 className="font-semibold text-foreground">{title}</h3>

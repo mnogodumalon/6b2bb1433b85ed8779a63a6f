@@ -614,12 +614,12 @@ export function ChartWidget<T>({
   // Einheit ("520 € · pro Monat" wäre eine Falschaussage; sie steht als Notice).
 
   return (
-    <div className={`rounded-[27px] bg-card shadow-lg overflow-hidden${className ? ` ${className}` : ''}`} role="group" aria-label={title}>
+    <div className={`rounded-2xl bg-card shadow-lg overflow-hidden${className ? ` ${className}` : ''}`} role="group" aria-label={title}>
       <div className="px-6 pt-5 pb-3">
         <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{title}</h3>
         {agg.headValue !== null && (
           <p className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold tabular-nums text-foreground">{formatValue(agg.headValue, fmt, locale)}</span>
+            <span className="text-2xl font-semibold tabular-nums text-foreground">{formatValue(agg.headValue, fmt, locale)}</span>
             <span className="text-sm text-muted-foreground">{headLabel}{axisName ? ` · ${axisName}` : ''}{agg.rangeLabel ? ` · ${agg.rangeLabel}` : ''}</span>
           </p>
         )}
@@ -878,10 +878,10 @@ function TimeMark<T>({ segments, fmt, locale, clickable, onClick, focusKey, setF
 
 export function ChartSkeleton() {
   return (
-    <div className="rounded-[27px] bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
+    <div className="rounded-2xl bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
       <div className="px-6 pt-5 pb-3">
-        <div className="h-3 w-40 rounded bg-muted" />
-        <div className="mt-2 h-7 w-28 rounded bg-muted" />
+        <div className="h-3 w-40 rounded-sm bg-muted" />
+        <div className="mt-2 h-7 w-28 rounded-sm bg-muted" />
       </div>
       <div className="flex flex-col gap-3 px-6 pb-6">
         {['w-full', 'w-4/5', 'w-3/5', 'w-2/5', 'w-1/4'].map(w => (
@@ -912,7 +912,7 @@ export function ChartError({ error, locale = i18nLocale, title, onRetry, retryLa
   const heading = title ?? ERROR_TEXTS[locale].title;
   const retryText = retryLabel ?? ERROR_TEXTS[locale].retry;
   return (
-    <div className={`flex flex-col items-center justify-center gap-4 rounded-[27px] bg-card shadow-lg py-16 text-center${className ? ` ${className}` : ''}`}>
+    <div className={`flex flex-col items-center justify-center gap-4 rounded-2xl bg-card shadow-lg py-16 text-center${className ? ` ${className}` : ''}`}>
       <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive"><Icon size={22} /></div>
       <div className="flex flex-col gap-1 max-w-md px-6">
         <h3 className="font-semibold text-foreground">{heading}</h3>

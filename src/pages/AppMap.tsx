@@ -296,12 +296,12 @@ export default function AppMap() {
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {!loading && !error && !map && <p className="text-sm text-muted-foreground">{t('am_none')}</p>}
       {map && st?.stale && (
-        <p role="status" className="mb-4 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-sm text-foreground">
+        <p role="status" className="mb-4 rounded-2xl border border-warning-border bg-warning-soft px-4 py-2.5 text-sm text-warning-soft-foreground">
           {t(/rollback/i.test(st.stale.reason ?? '') ? 'am_stale_rollback' : 'am_stale', { date: new Date(st.stale.at).toLocaleDateString(localeTag()) })}
         </p>
       )}
       {map && st?.planningFailed && (
-        <p role="alert" data-planning-failed className="mb-4 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-sm text-foreground">
+        <p role="alert" data-planning-failed className="mb-4 rounded-2xl border border-warning-border bg-warning-soft px-4 py-2.5 text-sm text-warning-soft-foreground">
           {t(st.planningFailed.adopted ? 'am_planning_failed_adopted' : 'am_planning_failed', { date: new Date(st.planningFailed.at).toLocaleDateString(localeTag()) })}
         </p>
       )}
@@ -600,7 +600,7 @@ function LineRow({ line, card, more, flowLink }: { line: MapLine; card?: boolean
               {expanded ? t('am_less') : t('am_more')}{expanded ? <IconChevronDown size={14} aria-hidden="true" /> : <IconChevronRight size={14} aria-hidden="true" />}
             </Button>
           )}
-          {c.dev && line.fragment && <button type="button" onClick={() => setJson(v => !v)} aria-expanded={json} className="rounded px-1.5 font-mono text-xs text-muted-foreground hover:text-foreground">{'{ }'}</button>}
+          {c.dev && line.fragment && <button type="button" onClick={() => setJson(v => !v)} aria-expanded={json} className="rounded-sm px-1.5 font-mono text-xs text-muted-foreground hover:text-foreground">{'{ }'}</button>}
         </div>
       </div>
 

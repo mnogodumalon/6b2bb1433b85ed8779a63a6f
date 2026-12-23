@@ -932,7 +932,7 @@ export function ResourceTimeline(props: ResourceTimelineProps) {
           bars run across day columns, so the card keeps its side margins and
           rounding. Full-bleed + separate cards is the CONTAINER pattern
           (KanbanWidget, StatCardRow) only. */}
-      <div className="rounded-[27px] bg-card shadow-lg overflow-hidden">
+      <div className="rounded-2xl bg-card shadow-lg overflow-hidden">
         <ResourceToolbar
           axis={axis}
           range={range}
@@ -947,7 +947,7 @@ export function ResourceTimeline(props: ResourceTimelineProps) {
           <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-destructive/30 bg-destructive/10 px-4 py-2 text-sm font-medium text-destructive">
             <IconAlertCircle size={16} className="shrink-0" />
             <span className="min-w-0 flex-1">{reject.notice}</span>
-            <button type="button" onClick={reject.dismiss} aria-label={RT_TEXTS[i18nLocale].dismiss} className="shrink-0 rounded p-0.5 transition-colors hover:bg-destructive/10">
+            <button type="button" onClick={reject.dismiss} aria-label={RT_TEXTS[i18nLocale].dismiss} className="shrink-0 rounded-sm p-0.5 transition-colors hover:bg-destructive/10">
               <IconX size={14} />
             </button>
           </div>
@@ -1118,7 +1118,7 @@ function PreviewBar({ p, days, tone, lane }: { p: DragPreview; days: Date[]; ton
       }}
     >
       <div className={`flex h-full w-full items-center gap-1.5 overflow-hidden rounded-md border-2 border-dashed border-primary px-2 text-xs font-semibold ${TONE_BAR[tone]}`}>
-        <span className="shrink-0 rounded bg-primary px-1 py-0.5 text-[10px] font-bold leading-none text-primary-foreground tabular-nums">{label}</span>
+        <span className="shrink-0 rounded-sm bg-primary px-1 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground tabular-nums">{label}</span>
       </div>
     </div>
   );
@@ -1300,7 +1300,7 @@ function TimeAxisGrid(ctx: GridContext) {
                   className="pointer-events-none absolute inset-x-1 z-30 flex items-start overflow-hidden rounded-md border-2 border-dashed border-primary bg-primary/15 px-1.5 py-0.5"
                   style={{ top: Math.max(0, previewTop), height: previewHeight }}
                 >
-                  <span className="rounded bg-primary px-1 py-0.5 text-[10px] font-bold leading-none text-primary-foreground tabular-nums">{preview!.mode === 'create' ? `${format(preview!.start, 'HH:mm')}–${format(preview!.end, 'HH:mm')}` : format(preview!.start, 'HH:mm')}</span>
+                  <span className="rounded-sm bg-primary px-1 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground tabular-nums">{preview!.mode === 'create' ? `${format(preview!.start, 'HH:mm')}–${format(preview!.end, 'HH:mm')}` : format(preview!.start, 'HH:mm')}</span>
                 </div>
               )}
             </div>
@@ -1488,14 +1488,14 @@ function DayAxisGrid(ctx: GridContext) {
 
 export function ResourceTimelineSkeleton() {
   return (
-    <div className="rounded-[27px] bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
+    <div className="rounded-2xl bg-card shadow-lg overflow-hidden animate-pulse" aria-busy="true">
       <div className="grid border-b border-input bg-secondary" style={{ gridTemplateColumns: '4rem repeat(4, minmax(0, 1fr))' }}>
-        {Array.from({ length: 5 }).map((_, i) => <div key={i} className="px-3 py-2"><div className="h-3 w-16 rounded bg-muted" /></div>)}
+        {Array.from({ length: 5 }).map((_, i) => <div key={i} className="px-3 py-2"><div className="h-3 w-16 rounded-sm bg-muted" /></div>)}
       </div>
       <div className="grid" style={{ gridTemplateColumns: '4rem repeat(4, minmax(0, 1fr))' }}>
         {Array.from({ length: 5 }).map((_, c) => (
           <div key={c} className="flex flex-col gap-2 border-l border-border p-2 first:border-l-0">
-            {Array.from({ length: 6 }).map((_, r) => <div key={r} className={`h-6 rounded bg-muted ${(c + r) % 3 === 0 ? 'opacity-100' : 'opacity-40'}`} />)}
+            {Array.from({ length: 6 }).map((_, r) => <div key={r} className={`h-6 rounded-sm bg-muted ${(c + r) % 3 === 0 ? 'opacity-100' : 'opacity-40'}`} />)}
           </div>
         ))}
       </div>
@@ -1515,7 +1515,7 @@ type ResourceTimelineErrorProps = {
 export function ResourceTimelineError({ error, title = 'Belegung konnte nicht geladen werden', onRetry, retryLabel = 'Erneut versuchen', icon: Icon = IconAlertCircle, className }: ResourceTimelineErrorProps) {
   const message = typeof error === 'string' ? error : error.message;
   return (
-    <div className={`flex flex-col items-center justify-center gap-4 rounded-[27px] bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
+    <div className={`flex flex-col items-center justify-center gap-4 rounded-2xl bg-card shadow-lg py-24 text-center${className ? ` ${className}` : ''}`}>
       <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center text-destructive"><Icon size={22} /></div>
       <div className="flex flex-col gap-1 max-w-md px-6">
         <h3 className="font-semibold text-foreground">{title}</h3>

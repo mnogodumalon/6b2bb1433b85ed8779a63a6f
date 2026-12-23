@@ -460,8 +460,8 @@ export function GeraeteDialog({ open, onClose, onSubmit, defaultValues, recordId
   return (
     <>
     <Dialog open={open} onOpenChange={v => !v && onClose()}>
-      <DialogContent className="max-w-lg max-h-[92vh] flex flex-col overflow-hidden p-0 gap-0 max-sm:[&>button]:size-10 max-sm:[&>button]:grid max-sm:[&>button]:place-items-center max-sm:[&>button]:rounded-full max-sm:[&>button]:border max-sm:[&>button]:border-input max-sm:[&>button]:bg-background max-sm:[&>button]:opacity-100 max-sm:[&>button>svg]:size-5">
-        <DialogHeader className="px-6 pt-5 pb-3 border-b flex flex-row items-center gap-3 space-y-0">
+      <DialogContent aria-modal="true" className="max-w-lg max-h-[92vh] flex flex-col overflow-hidden p-0 gap-0">
+        <DialogHeader className="px-4 pt-4 pb-3 border-b border-border-subtle flex flex-row items-center gap-3 space-y-0">
           <DialogTitle className="flex-1 truncate text-left">{DIALOG_INTENT}</DialogTitle>
           {enablePhotoScan && (
             <button
@@ -472,17 +472,17 @@ export function GeraeteDialog({ open, onClose, onSubmit, defaultValues, recordId
               className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 max-sm:py-2.5 max-sm:px-4 text-xs font-semibold transition-all mr-7 max-sm:mr-12 shadow-sm ${
                 aiOpen
                   ? 'bg-primary text-primary-foreground ring-2 ring-primary/30'
-                  : 'bg-primary/10 text-primary border border-primary/30 hover:bg-primary/15 hover:border-primary/50'
+                  : 'bg-accent text-accent-foreground border border-accent-border hover:bg-accent-hover'
               }`}
             >
-              <IconSparkles className={`h-3.5 w-3.5 ${aiOpen ? '' : 'text-primary'}`} />
+              <IconSparkles className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t('smart_fill')}</span>
               <IconChevronDown className={`h-3 w-3 transition-transform ${aiOpen ? 'rotate-180' : ''}`} />
             </button>
           )}
         </DialogHeader>
         {enablePhotoScan && aiOpen && (
-          <div id="ai-fill-panel" className="border-b bg-muted/20 px-6 py-4 space-y-3">
+          <div id="ai-fill-panel" className="border-b border-border-subtle bg-background px-4 py-4 space-y-3">
             <p className="text-xs text-muted-foreground">{t('scan_header_sub')}</p>
             <div className="flex items-start gap-2 pl-0.5">
               <Checkbox
@@ -652,7 +652,7 @@ export function GeraeteDialog({ open, onClose, onSubmit, defaultValues, recordId
         )}
 
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col min-h-0 min-w-0 max-sm:[&_input]:h-11">
-          <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-4 space-y-4 min-w-0">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-4 min-w-0">
             {(() => {
               const renderField = (k: string) => {
                 const inlineHints = computedLayout.anchors[k] ?? [];
@@ -747,7 +747,7 @@ export function GeraeteDialog({ open, onClose, onSubmit, defaultValues, recordId
                   return (
                     <div className={`flex justify-between items-baseline gap-3 ${sep}`}>
                       <span className="text-base font-semibold text-foreground">{summaryLabel(k)}</span>
-                      <span className="text-lg font-bold tabular-nums whitespace-nowrap text-foreground">{formatSummaryValue(k, v)}</span>
+                      <span className="text-lg font-semibold tabular-nums whitespace-nowrap text-foreground">{formatSummaryValue(k, v)}</span>
                     </div>
                   );
                 })()}
@@ -766,12 +766,12 @@ export function GeraeteDialog({ open, onClose, onSubmit, defaultValues, recordId
             )}
           </div>
           {submitError && (
-            <div className="flex items-start gap-2 border-t border-destructive/20 bg-destructive/10 px-6 py-2.5 text-sm text-destructive" role="alert">
+            <div className="flex items-start gap-2 border-t border-destructive/20 bg-destructive/10 px-4 py-2.5 text-sm text-destructive" role="alert">
               <IconAlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
               <span className="min-w-0 break-words">{submitError}</span>
             </div>
           )}
-          <DialogFooter className="sticky bottom-0 border-t bg-background/95 backdrop-blur px-6 py-3 gap-2 max-sm:flex-row">
+          <DialogFooter className="sticky bottom-0 border-t border-border-subtle bg-card px-4 py-3 gap-2 max-sm:flex-row">
             <Button type="button" variant="outline" onClick={onClose} className="max-sm:h-12 max-sm:flex-1 max-sm:text-base">{t('cancel')}</Button>
             <Button
               type="submit"

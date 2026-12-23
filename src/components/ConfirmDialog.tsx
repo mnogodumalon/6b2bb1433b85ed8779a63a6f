@@ -31,7 +31,7 @@ interface ConfirmDialogProps {
 export function ConfirmDialog({ open, onClose, onConfirm, title, description, confirmLabel, variant = 'destructive', busy = false, items, cancelLabel }: ConfirmDialogProps) {
   return (
     <Dialog open={open} onOpenChange={v => !v && !busy && onClose()}>
-      <DialogContent>
+      <DialogContent aria-modal="true">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

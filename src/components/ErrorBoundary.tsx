@@ -149,7 +149,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           {repairDone ? (
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium hover:bg-primary-hover transition-colors"
             >
               <IconRefresh size={14} />
               {t('repair_reload')}
@@ -157,7 +157,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           ) : isPublicRoute() ? (
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium hover:bg-primary-hover transition-colors"
             >
               <IconRefresh size={14} />
               {t('repair_reload')}
@@ -174,7 +174,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
               <button
                 onClick={this.handleRepair}
                 disabled={repairing}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-sm font-medium hover:bg-primary-hover transition-colors disabled:opacity-50"
               >
                 {repairing
                   ? <span className="inline-block w-3.5 h-3.5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
