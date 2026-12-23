@@ -1,0 +1,197 @@
+{
+  "appgroup_id": "6b2bb1433b85ed8779a63a6f",
+  "appgroup_name": "Leihgeräte-Verwaltung",
+  "apps": {
+    "geraete": {
+      "app_id": "6b2bb134e4b68f7a18744155",
+      "name": "Geräte",
+      "main": false,
+      "controls": {
+        "bezeichnung": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb134e4b68f7a18744155/controls/bezeichnung",
+          "identifier": "bezeichnung",
+          "label": "Bezeichnung",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "zustand": {
+          "kind": "lookupradiocontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb134e4b68f7a18744155/controls/zustand",
+          "identifier": "zustand",
+          "label": "Zustand",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "frei": "Frei",
+            "verliehen": "Verliehen",
+            "defekt": "Defekt"
+          },
+          "lookup_items": {
+            "frei": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Frei",
+              "translations": null
+            },
+            "verliehen": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Verliehen",
+              "translations": null
+            },
+            "defekt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Defekt",
+              "translations": null
+            }
+          }
+        }
+      }
+    },
+    "ausleihen": {
+      "app_id": "6b2bb137a6e22ace2272c08a",
+      "name": "Ausleihen",
+      "main": false,
+      "controls": {
+        "geraet": {
+          "kind": "applookupselectcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb137a6e22ace2272c08a/controls/geraet",
+          "identifier": "geraet",
+          "label": "Gerät",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Geräte' with the id `6b2bb134e4b68f7a18744155` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb134e4b68f7a18744155/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b2bb134e4b68f7a18744155/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb134e4b68f7a18744155",
+          "on_delete": null
+        },
+        "person_vorname": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb137a6e22ace2272c08a/controls/person_vorname",
+          "identifier": "person_vorname",
+          "label": "Vorname der Person",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "person_nachname": {
+          "kind": "textcontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb137a6e22ace2272c08a/controls/person_nachname",
+          "identifier": "person_nachname",
+          "label": "Nachname der Person",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "ausleihdatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb137a6e22ace2272c08a/controls/ausleihdatum",
+          "identifier": "ausleihdatum",
+          "label": "Ausleihdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "rueckgabedatum": {
+          "kind": "datecontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb137a6e22ace2272c08a/controls/rueckgabedatum",
+          "identifier": "rueckgabedatum",
+          "label": "Rückgabedatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "notiz": {
+          "kind": "textareacontrol",
+          "url": "https://ci04.ci.xist4c.de/rest/v1/apps/6b2bb137a6e22ace2272c08a/controls/notiz",
+          "identifier": "notiz",
+          "label": "Notiz",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Geräte",
+      "Ausleihen"
+    ]
+  }
+}

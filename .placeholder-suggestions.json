@@ -1,0 +1,13 @@
+{
+  "GeraeteDialog.tsx": {
+    "bezeichnung": "z. B. Bohrhammer Bosch GBH"
+  },
+  "AusleihenDialog.tsx": {
+    "geraet": "Welches Gerät?",
+    "person_vorname": "z. B. Anna",
+    "person_nachname": "z. B. Müller",
+    "ausleihdatum": "Wann wird ausgeliehen?",
+    "rueckgabedatum": "Wann kommt es zurück?",
+    "notiz": "Zustand, Zubehör, Hinweise"
+  }
+}

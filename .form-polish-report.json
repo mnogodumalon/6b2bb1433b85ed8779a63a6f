@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "Geräte": {
+      "placeholders_set": 1,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln; der Zustand erhält keinen Standardwert, da 'frei' nicht eindeutig als Startstatus aus der Liste hervorgeht."
+    },
+    "Ausleihen": {
+      "placeholders_set": 6,
+      "defaults_keys": [
+        "ausleihdatum",
+        "rueckgabedatum"
+      ],
+      "computed_keys": [
+        "_ausleihe_dauer_tage"
+      ],
+      "reason": "Ausleihdatum und Rückgabedatum bilden ein Paar, daher eine Dauer in Tagen als virtuelles Feld; kein Preisfeld, also keine Gesamtsumme."
+    }
+  }
+}

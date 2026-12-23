@@ -1,0 +1,32 @@
+{
+  "pages": {
+    "en": {
+      "Ablauf „Gerät ausleihen“ gestartet": "\"Lend device\" flow started",
+      "Ablauf „Gerät zurücknehmen“ gestartet": "\"Take back device\" flow started",
+      "Alles zurück — frei sind {0}.": "All returned — available: {0}.",
+      "Alles zurück — frei: {0}": "All returned — available: {0}",
+      "Ausleihe öffnen": "Open loan",
+      "Ausleihen": "Lend",
+      "Defekt": "Defective",
+      "Den Zustand „defekt“ setzt du über Bearbeiten im Gerät.": "You set the \"defective\" status via Edit in the device.",
+      "Dieses Gerät ist nicht verliehen.": "This device is not on loan.",
+      "Frei": "Available",
+      "Gerät ausleihen": "Lend device",
+      "Gerät zurücknehmen": "Take back device",
+      "Keine offenen Ausleihen.": "No open loans.",
+      "Neues Gerät": "New device",
+      "Noch kein Gerät frei.": "No device available yet.",
+      "Noch keine Ausleihen erfasst.": "No loans recorded yet.",
+      "Offene Ausleihen": "Open loans",
+      "Unterwegs sind: {0}.": "On loan: {0}.",
+      "Verliehen": "On loan",
+      "Zuletzt ausgeliehen": "Last lent",
+      "Zurücknehmen": "Take back",
+      "offen": "open",
+      "seit {0} Tagen": "for {0} days",
+      "seit über {0} Tagen offen — zuerst {1} bei {2} (seit {3}).": "open for over {0} days — first {1} with {2} (since {3}).",
+      "{0} hat noch Geräte — längst Zeit für die Rückgabe.": "{0} still has devices — return is long overdue."
+    }
+  },
+  "v": 1
+}

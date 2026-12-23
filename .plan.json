@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Die Anwendung verwaltet Leihgeräte und ihre Ausleihen. Jedes Gerät hat eine Bezeichnung und einen Zustand: frei, verliehen oder defekt. Jede Ausleihe hält fest, welches Gerät wann an welche Person (Vor- und Nachname) ging, wann es zurückkam und eine Notiz dazu.",
+    "outside_users": [],
+    "roles": [
+      "Geräteverwalter"
+    ],
+    "main_tasks": [
+      "Geräte erfassen und ihren Zustand pflegen",
+      "Ein Gerät ausleihen",
+      "Ein Gerät zurücknehmen",
+      "Offene Ausleihen im Blick behalten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Geräteverwalter",
+        "role": "datenverarbeitung",
+        "apps": [
+          "geraete",
+          "ausleihen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "geraet-ausleihen",
+      "label": {
+        "de": "Gerät ausleihen",
+        "en": "Lend out a device"
+      },
+      "description": "Ein freies Gerät wird an eine Person verliehen: Die Ausleihe wird angelegt und das Gerät auf „Verliehen“ gesetzt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "ausleihen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "geraet": "picked",
+            "person_vorname": "user",
+            "person_nachname": "user",
+            "ausleihdatum": "derived:today",
+            "notiz": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "geraete",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "zustand": "fixed:verliehen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `geraet-ausleihen` — Gerät ausleihen\nEin freies Gerät wird an eine Person verliehen: Die Ausleihe wird angelegt und das Gerät auf „Verliehen“ gesetzt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useGeraetAusleihenFlow } from '@/lib/journey/flows/GeraetAusleihen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: geraet), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `geraete`: `{...flow.picks.geraete.select} {...flow.pick('geraete')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Ein freies Gerät auswählen\n2. Vor- und Nachname der Person eintragen\n3. Ausleihdatum bestätigen und optional eine Notiz erfassen\n4. Speichern: Ausleihe wird angelegt, Gerät wird auf „Verliehen“ gesetzt\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `ausleihen`:\n    - `geraet`: from the record the user picks in this flow\n    - `person_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `person_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `ausleihdatum`: derived: today() — set it in the plan step, never ask\n    - `notiz`: the user enters it (bind it through the layer: form.field/…)\n- updates `geraete`:\n    - `zustand`: fixed value `verliehen` — set it in the plan step's values, never ask\n\n## Reads\n- `geraete` columns bezeichnung, zustand\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- no_overlap (from=`ausleihen.ausleihdatum`, to=`ausleihen.rueckgabedatum`, resource=`ausleihen.geraet`) — message: „Dieses Gerät ist im gewählten Zeitraum bereits verliehen.“\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Ausleihe zurücknehmen“ sets zustand=frei\n- shows: `ausleihen.geraet`, `ausleihen.person_nachname`, `ausleihen.ausleihdatum`\n- next flows to offer: `geraet-zuruecknehmen`\n\n## Never write these — another flow or a tool owns them\n- `ausleihen.rueckgabedatum` (owner: intent `geraet-zuruecknehmen`)\n"
+    },
+    {
+      "slug": "geraet-zuruecknehmen",
+      "label": {
+        "de": "Gerät zurücknehmen",
+        "en": "Take back a device"
+      },
+      "description": "Eine offene Ausleihe wird abgeschlossen: Rückgabedatum wird gesetzt und das Gerät wieder auf „Frei“ gestellt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "ausleihen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "rueckgabedatum": "derived:today",
+            "notiz": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "geraete",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "zustand": "fixed:frei"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `geraet-zuruecknehmen` — Gerät zurücknehmen\nEine offene Ausleihe wird abgeschlossen: Rückgabedatum wird gesetzt und das Gerät wieder auf „Frei“ gestellt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useGeraetZuruecknehmenFlow } from '@/lib/journey/flows/GeraetZuruecknehmen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `ausleihen`: `{...flow.picks.ausleihen.select} {...flow.pick('ausleihen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. This flow CHANGES a record of `geraete`: `{...flow.picks.geraete.select} {...flow.pick('geraete')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Ausleihe auswählen\n2. Rückgabedatum bestätigen und optional Notiz ergänzen\n3. Speichern: Ausleihe ist abgeschlossen, Gerät ist wieder frei\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `ausleihen`:\n    - `rueckgabedatum`: derived: today() — set it in the plan step, never ask\n    - `notiz`: the user enters it (bind it through the layer: form.field/…)\n- updates `geraete`:\n    - `zustand`: fixed value `frei` — set it in the plan step's values, never ask\n\n## Reads\n- `ausleihen` columns geraet, person_vorname, person_nachname, ausleihdatum\n\n## Success page\n- shows: `ausleihen.geraet`, `ausleihen.rueckgabedatum`\n- next flows to offer: `geraet-ausleihen`\n\n## Never write these — another flow or a tool owns them\n- `ausleihen.geraet` (owner: intent `geraet-ausleihen`)\n- `ausleihen.person_vorname` (owner: intent `geraet-ausleihen`)\n- `ausleihen.person_nachname` (owner: intent `geraet-ausleihen`)\n- `ausleihen.ausleihdatum` (owner: intent `geraet-ausleihen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Geräte und Ausleihen als Liste ansehen, suchen und sortieren",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Geräte anlegen und bearbeiten",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Anzahl Geräte je Zustand sehen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "ausleihen": {
+      "geraet": "intent:geraet-ausleihen",
+      "person_vorname": "intent:geraet-ausleihen",
+      "person_nachname": "intent:geraet-ausleihen",
+      "ausleihdatum": "intent:geraet-ausleihen",
+      "notiz": "intent:geraet-zuruecknehmen",
+      "rueckgabedatum": "intent:geraet-zuruecknehmen"
+    },
+    "geraete": {
+      "zustand": "intent:geraet-zuruecknehmen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Geräte nach Zustand: frei, verliehen, defekt",
+      "Offene Ausleihen ohne Rückgabedatum",
+      "Zuletzt ausgeliehene Geräte"
+    ],
+    "hints": [
+      "Freie Geräte sind sofort erkennbar",
+      "Überfällige Rückgaben hervorheben"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
