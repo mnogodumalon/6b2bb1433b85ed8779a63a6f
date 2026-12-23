@@ -1880,7 +1880,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
     }
   },
   "en": {
-    "appgroup": "Loan Equipment Management",
+    "appgroup": "Loaner Equipment Management",
     "apps": {
       "geraete": {
         "name": "Devices",

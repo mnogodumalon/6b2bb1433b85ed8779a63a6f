@@ -43,8 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/geraet-ausleihen', label: { de: 'Gerät ausleihen', en: 'Lend out a device' }, icon: IconDeviceLaptop, description: 'Ein freies Gerät an eine Person verleihen' },
-  { path: '/intents/geraet-zuruecknehmen', label: { de: 'Gerät zurücknehmen', en: 'Take back a device' }, icon: IconArrowBackUp, description: 'Eine offene Ausleihe abschließen und das Gerät wieder freigeben' },
+  { path: '/intents/geraet-ausleihen', label: { de: 'Gerät ausleihen', en: 'Lend out a device' }, icon: IconDeviceLaptop, description: { de: 'Ein freies Gerät an eine Person verleihen', en: 'Lend an available device to a person' } },
+  { path: '/intents/geraet-zuruecknehmen', label: { de: 'Gerät zurücknehmen', en: 'Take back a device' }, icon: IconArrowBackUp, description: { de: 'Eine offene Ausleihe abschließen und das Gerät wieder freigeben', en: 'Complete an open loan and release the device again' } },
   // </custom:intents>
 ];
 
@@ -64,5 +64,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-23T11:33:00+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

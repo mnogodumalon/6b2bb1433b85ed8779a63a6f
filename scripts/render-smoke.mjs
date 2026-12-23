@@ -2713,7 +2713,8 @@ async function smokePage(page) {
         { const pv = doc.querySelector('[data-entry-preview]'); if (pv) pageReport.preview = text(pv); }
         if (!confirm) { fail('summary without a confirm button'); pageReport.result = 'summary-no-confirm'; return pageReport; }
         {
-          const planned = plannedFields(page, doc);
+          // in the walk „only pick“ the new record's fields are met and left empty on purpose: not its Soll
+          const planned = plannedFields(page, doc).filter(f => !leaveEmpty.has(f.entity));
           const summaryText = text(summary).toLowerCase();
           const never = planned.filter(({ entity, key }) => !askedKeys.has(key.toLowerCase()) && !summaryText.includes(String(labelOfField(entity, key)).toLowerCase()));
           if (planData) pageReport.soll = { planned: planned.length, missing: never.map(f => `${f.entity}.${f.key}`) };

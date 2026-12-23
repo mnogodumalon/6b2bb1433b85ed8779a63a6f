@@ -89,12 +89,12 @@ export const FLOW_OWNED: Record<string, Record<string, FlowOwner[]>> = {
     ]
   },
   "ausleihen": {
-    "rueckgabedatum": [
+    "notiz": [
       {
         "slug": "geraet-zuruecknehmen"
       }
     ],
-    "notiz": [
+    "rueckgabedatum": [
       {
         "slug": "geraet-zuruecknehmen"
       }

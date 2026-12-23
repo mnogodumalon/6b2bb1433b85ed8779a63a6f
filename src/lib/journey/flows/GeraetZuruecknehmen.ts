@@ -106,8 +106,8 @@ function only<T extends Record<string, unknown>>(obj: T | undefined, keys: strin
   return out as T;
 }
 
-function hasValues(form: StepForm): boolean {
-  return form.keys.some(k => !isEmptyValue(form.values[k]));
+function hasValues(form: StepForm, keys: readonly string[] = form.keys): boolean {
+  return keys.some(k => !isEmptyValue(form.values[k]));
 }
 // The picked record as `?record=<id>` in the address — a reload or a shared
 // address opens the flow on the same record (J-8). replaceState: no navigation.

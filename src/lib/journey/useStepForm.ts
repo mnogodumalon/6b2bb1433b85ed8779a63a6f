@@ -113,8 +113,10 @@ export interface StepFormOptions {
    *  to a pick. While every field is empty the form asks for nothing: no field is required, it
    *  validates, and it has no answers for the review. With the first value its required fields count.
    *  (Live 23.12.2026: customer and bicycle picked from the list, and the review still listed the new
-   *  customer's first name as „Noch offen“ — the confirm stayed locked, a dead end.) */
-  optional?: boolean;
+   *  customer's first name as „Noch offen“ — the confirm stayed locked, a dead end.)
+   *  A list names the fields that BEGIN the record — what the person types; a pick the form carries
+   *  (the new bicycle's customer, chosen a step earlier) is no beginning. `true`: every field. */
+  optional?: boolean | string[];
   /** Prefix for element ids (default: the entity key). */
   id?: string;
   /** Browser autofill of the person's OWN data (given-name, email, postal-code, …
@@ -473,8 +475,11 @@ export function useStepForm<E extends EntityKey>(entity: E, options: StepFormOpt
   const fieldId = useCallback((key: string) => `${formId}-${key}`, [formId]);
   const errorId = useCallback((key: string) => `${formId}-${key}-error`, [formId]);
   // an optional form nobody filled is not there (read from the refs: a click right after a change sees it)
-  const untouchedOptional = (): boolean =>
-    options.optional === true && !keysRef.current.some(k => !isEmptyValue(valuesRef.current[k]));
+  const untouchedOptional = (): boolean => {
+    if (!options.optional) return false;
+    const begins = Array.isArray(options.optional) ? options.optional : keysRef.current;
+    return !begins.some(k => !isEmptyValue(valuesRef.current[k]));
+  };
   const isRequired = useCallback(
     (key: string) =>
       untouchedOptional() ? false :

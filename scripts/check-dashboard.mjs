@@ -440,7 +440,7 @@ if (gridIdx >= 0) {
 // owner's prompt asked for). The page opens the flow for the record:
 // flowActionFor(entity, field, id, value) from '@/config/plan'.
 {
-  const OWNED = {"updateGeraeteEntry": {"entity": "geraete", "fields": {"zustand": [{"slug": "geraet-ausleihen", "value": "verliehen"}, {"slug": "geraet-zuruecknehmen", "value": "frei"}]}}, "updateAusleihenEntry": {"entity": "ausleihen", "fields": {"rueckgabedatum": [{"slug": "geraet-zuruecknehmen"}], "notiz": [{"slug": "geraet-zuruecknehmen"}]}}};
+  const OWNED = {"updateGeraeteEntry": {"entity": "geraete", "fields": {"zustand": [{"slug": "geraet-ausleihen", "value": "verliehen"}, {"slug": "geraet-zuruecknehmen", "value": "frei"}]}}, "updateAusleihenEntry": {"entity": "ausleihen", "fields": {"notiz": [{"slug": "geraet-zuruecknehmen"}], "rueckgabedatum": [{"slug": "geraet-zuruecknehmen"}]}}};
   const callRe = /\b(update\w+Entry)\s*\(/g;
   let m;
   const hits = [];
@@ -472,7 +472,7 @@ if (gridIdx >= 0) {
 // says „not available“ (Abnahme 5, 04.11.2026: the moderation board's move to
 // FREIGEGEBEN never reached the built flow).
 {
-  const OWNED = {"updateGeraeteEntry": {"entity": "geraete", "fields": {"zustand": [{"slug": "geraet-ausleihen", "value": "verliehen"}, {"slug": "geraet-zuruecknehmen", "value": "frei"}]}}, "updateAusleihenEntry": {"entity": "ausleihen", "fields": {"rueckgabedatum": [{"slug": "geraet-zuruecknehmen"}], "notiz": [{"slug": "geraet-zuruecknehmen"}]}}};
+  const OWNED = {"updateGeraeteEntry": {"entity": "geraete", "fields": {"zustand": [{"slug": "geraet-ausleihen", "value": "verliehen"}, {"slug": "geraet-zuruecknehmen", "value": "frei"}]}}, "updateAusleihenEntry": {"entity": "ausleihen", "fields": {"notiz": [{"slug": "geraet-zuruecknehmen"}], "rueckgabedatum": [{"slug": "geraet-zuruecknehmen"}]}}};
   const owned = new Set();
   for (const own of Object.values(OWNED)) for (const f of Object.keys(own.fields)) owned.add(`${own.entity}.${f}`);
   const dead = [];

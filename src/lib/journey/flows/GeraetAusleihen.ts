@@ -1,7 +1,7 @@
 /**
  * useGeraetAusleihenFlow — the plumbing of the flow « Gerät ausleihen », generated from the plan.
  *
- * Writes `ausleihen`: asks `geraet`, `person_vorname`, `person_nachname`, `notiz`; sets `ausleihdatum` itself.
+ * Writes `ausleihen`: asks `notiz`, `geraet`, `person_vorname`, `person_nachname`; sets `ausleihdatum` itself.
 Changes `geraete`: the record to change is picked (`flow.pick('geraete')`), the form is prefilled with its values; ; sets `zustand` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
@@ -17,15 +17,15 @@ Changes `geraete`: the record to change is picked (`flow.pick('geraete')`), the 
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useGeraetAusleihenFlow({
- *     steps: { geraete: 1, geraet: 2, person_vorname: 3, person_nachname: 3, notiz: 3 },
+ *     steps: { geraete: 1, geraet: 2, notiz: 3, person_vorname: 3, person_nachname: 3 },
  *     items: { geraet: r => ({ id: r.id, title: fieldText(r, 'bezeichnung') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.geraet.select} {...flow.pick('geraet')} />
  *     // the record this flow changes: <EntitySelectStep {...flow.picks.geraete.select} {...flow.pick('geraete')} />
+ *     <Bound form={flow.forms.ausleihen} name="notiz" />
  *     <Bound form={flow.forms.ausleihen} name="person_vorname" />
  *     <Bound form={flow.forms.ausleihen} name="person_nachname" />
- *     <Bound form={flow.forms.ausleihen} name="notiz" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} undo={flow.undo} />}
@@ -115,8 +115,8 @@ function only<T extends Record<string, unknown>>(obj: T | undefined, keys: strin
   return out as T;
 }
 
-function hasValues(form: StepForm): boolean {
-  return form.keys.some(k => !isEmptyValue(form.values[k]));
+function hasValues(form: StepForm, keys: readonly string[] = form.keys): boolean {
+  return keys.some(k => !isEmptyValue(form.values[k]));
 }
 // The picked record as `?record=<id>` in the address — a reload or a shared
 // address opens the flow on the same record (J-8). replaceState: no navigation.
@@ -136,10 +136,10 @@ export function useGeraetAusleihenFlow(options: GeraetAusleihenFlowOptions = {})
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const [geraeteTargetId, setGeraeteTargetId] = useState<string | null>(null);
   const ausleihen = useStepForm('ausleihen', {
-    fields: ["geraet", "person_vorname", "person_nachname", "notiz"],
-    steps: only(steps, ["geraet", "person_vorname", "person_nachname", "notiz"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["geraet", "person_vorname", "person_nachname", "notiz"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["geraet", "person_vorname", "person_nachname", "notiz"]),
+    fields: ["notiz", "geraet", "person_vorname", "person_nachname"],
+    steps: only(steps, ["notiz", "geraet", "person_vorname", "person_nachname"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["notiz", "geraet", "person_vorname", "person_nachname"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["notiz", "geraet", "person_vorname", "person_nachname"]),
   });
   const geraete = useStepForm('geraete', {
     fields: [],
@@ -244,9 +244,9 @@ export function useGeraetAusleihenFlow(options: GeraetAusleihenFlowOptions = {})
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
+    { const v = linkedParams.get('notiz'); if (v !== null && isEmptyValue(ausleihen.get('notiz'))) (ausleihen.set as (k: string, v: unknown) => void)('notiz', coerce(ausleihen, 'notiz', v)); }
     { const v = linkedParams.get('person_vorname'); if (v !== null && isEmptyValue(ausleihen.get('person_vorname'))) (ausleihen.set as (k: string, v: unknown) => void)('person_vorname', coerce(ausleihen, 'person_vorname', v)); }
     { const v = linkedParams.get('person_nachname'); if (v !== null && isEmptyValue(ausleihen.get('person_nachname'))) (ausleihen.set as (k: string, v: unknown) => void)('person_nachname', coerce(ausleihen, 'person_nachname', v)); }
-    { const v = linkedParams.get('notiz'); if (v !== null && isEmptyValue(ausleihen.get('notiz'))) (ausleihen.set as (k: string, v: unknown) => void)('notiz', coerce(ausleihen, 'notiz', v)); }
     {
       const cur = forms.ausleihen.get('geraet');
       const fromLink = linkedParams.get('geraet');
