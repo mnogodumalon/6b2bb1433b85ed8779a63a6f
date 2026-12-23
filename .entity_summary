@@ -52,9 +52,11 @@ There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
 createRecordUrl from the service. Note the lowercase `l` in the service path.
 
 - Geräte (geraete): bezeichnung!^[string/text], zustand!^[lookup/radio: frei|verliehen|defekt]
+  ≡ 3 records at build time
   ◈ zustand → choice (3 options, ChoiceGroup)
   ⚙ getGeraete() · getGeraeteEntry(id) · createGeraeteEntry(fields) · updateGeraeteEntry(id, fields) · deleteGeraeteEntry(id) · queryGeraete({ filter, orderby, limit, offset, fields }) · countGeraete(filter?)
 - Ausleihen (ausleihen): geraet!^[applookup/select], person_vorname!^[string/text] "Vorname der Person", person_nachname!^[string/text] "Nachname der Person", ausleihdatum!^[date/date], rueckgabedatum^[date/date], notiz[string/textarea]
+  ≡ 3 records at build time
   ◈ geraet → record (geraete, EntitySelectStep)
   ⚙ getAusleihen() · getAusleihenEntry(id) · createAusleihenEntry(fields) · updateAusleihenEntry(id, fields) · deleteAusleihenEntry(id) · queryAusleihen({ filter, orderby, limit, offset, fields }) · countAusleihen(filter?)
   ✚ EnrichedAusleihen adds ONLY geraetName — via enrichAusleihen(ausleihen, { geraeteMap }), all maps required
